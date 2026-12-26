@@ -1,0 +1,50 @@
+&{/remoteproc/smd-edge/rpm-requests/regulators-1} {
+	pm8941_lvs2: lvs2 {};
+};
+
+&tlmm {
+	togari_mclk0: rear-camera-clock-state {
+		pins = "gpio15";
+		function = "cam_mclk0";
+		drive-strength = <2>;
+		bias-disable;
+	};
+	togari_mclk2: front-camera-clock-state {
+		pins = "gpio17";
+		function = "cam_mclk2";
+		drive-strength = <2>;
+		bias-disable;
+	};
+};
+
+&cci { status = "okay"; };
+
+&cci_i2c0 {
+	rear_cam: camera@10 {
+		compatible = "sony,togari-imx134";
+		reg = <0x10>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&togari_mclk0>;
+		clocks = <&mmcc CAMSS_MCLK0_CLK>;
+		reset-gpios = <&tlmm 94 GPIO_ACTIVE_LOW>;
+		vdig-supply = <&pm8941_l3>;
+		vio-supply = <&pm8941_lvs2>;
+		vana-supply = <&pm8941_l17>;
+		vaf-supply = <&pm8941_l23>;
+		rotation = <270>;
+	};
+};
+&cci_i2c1 {
+	front_cam: camera@36 {
+		compatible = "sony,togari-imx132";
+		reg = <0x36>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&togari_mclk2>;
+		clocks = <&mmcc CAMSS_MCLK2_CLK>;
+		reset-gpios = <&tlmm 18 GPIO_ACTIVE_LOW>;
+		vdig-supply = <&pm8941_l3>;
+		vio-supply = <&pm8941_lvs2>;
+		vana-supply = <&pm8941_l17>;
+		rotation = <90>;
+	};
+};

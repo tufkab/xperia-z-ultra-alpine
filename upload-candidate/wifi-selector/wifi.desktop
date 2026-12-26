@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wi-Fi
+Comment=Choose a wireless network or manage saved connections
+Icon=network-wireless
+Exec=/usr/bin/python3 -IB /usr/local/lib/togari-net/ui.py
+Terminal=false
+Categories=System;Settings;Network;

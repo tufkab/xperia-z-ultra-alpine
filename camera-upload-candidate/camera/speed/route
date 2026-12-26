@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+case "$1" in
+ rear) c=0; dim=1640x1232; sensor=togari-imx134;;
+ detail) c=0; dim=3280x2464; sensor=togari-imx134;;
+ front) c=2; dim=1976x1200; sensor=togari-imx132;;
+ *) exit 1;;
+esac
+test "$(cat /sys/module/qcom_camss/parameters/tg_sensors)" = Y
+test -L /sys/bus/platform/devices/fda0ac00.camss/iommu_group
+test "$(media-ctl -e msm_vfe0_video0)" = /dev/video0
+media-ctl -r
+csid=msm_csid$c
+phy=msm_csiphy$c
+v4l2-ctl -d "$(media-ctl -e "$csid")" --set-ctrl=test_pattern=0
+media-ctl -V "\"$sensor\":0 [fmt:SBGGR10_1X10/$dim field:none]"
+media-ctl -l "\"$phy\":1 -> \"$csid\":0[1],\"$csid\":1 -> \"msm_ispif0\":0[1],\"msm_ispif0\":1 -> \"msm_vfe0_rdi0\":0[1]"
+for e in "$phy" "$csid" msm_ispif0 msm_vfe0_rdi0; do
+ media-ctl -V "\"$e\":0 [fmt:SBGGR10_1X10/$dim field:none]"
+done

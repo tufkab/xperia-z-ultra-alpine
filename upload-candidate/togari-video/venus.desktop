@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Togari Video
+Comment=Play local video with the Venus hardware decoder
+Exec=/usr/bin/python3 -IB /usr/local/lib/togari-video/player.py %f
+Icon=video-x-generic
+Terminal=false
+Categories=AudioVideo;Player;Video;
+MimeType=video/mp4;video/x-matroska;video/x-h264;
