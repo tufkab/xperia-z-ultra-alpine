@@ -1,0 +1,39 @@
+#!/bin/busybox sh
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/graphics /dev/pts /dev/shm /sys/kernel/debug
+ln -s /proc/self/fd /dev/fd
+ln -s /dev/fb0 /dev/graphics/fb0
+mount -t tmpfs -o size=40m,mode=755,nosuid,nodev tmpfs /run
+mount -t tmpfs -o size=128m,mode=1777,nosuid,nodev tmpfs /tmp
+mount -t tmpfs -o size=48m,mode=1777,nosuid,nodev tmpfs /dev/shm
+mount -t devpts -o gid=5,mode=0620 devpts /dev/pts
+mount -t debugfs -o mode=0700 debugfs /sys/kernel/debug
+exec </dev/null >/run/boot.log 2>&1
+echo togari > /proc/sys/kernel/hostname
+echo "Alpine SD payload" > /run/togari-lcd
+for m in qcom-vadc-common qcom-spmi-vadc iadc-signed; do insmod /stage/$m.ko || echo "Sensor module $m failed"; done
+sh /stage/meter >/run/power.log 2>&1 </dev/null &
+/stage/usb >/run/usb.log 2>&1 &
+(
+ for i in $(seq 1 45); do
+  for disk in /dev/mmcblk[0-9]; do
+   [ ! -b "$disk" ] || blockdev --setro "$disk"
+  done
+  for ev in /sys/class/input/event*; do
+   [ -r "$ev/device/name" ] || continue
+   read name < "$ev/device/name"
+   [ "$name" != max1187x_touchscreen_0 ] || ln -sf "/dev/input/${ev##*/}" /dev/touch
+  done
+  [ ! -c /dev/fb0 ] || [ -f /run/frame.pid ] || {
+   /panel >/run/frame.log 2>&1 &
+   echo $! > /run/frame.pid
+  }
+  [ -c /dev/fb0 ] && [ -c /dev/touch ] && [ -b /dev/mmcblk1p1 ] && break
+  sleep 1
+ done
+ /stage/from-card >/run/desktop.log 2>&1 || echo "Card desktop unavailable, paired console remains available"
+) &
+exec /sbin/init

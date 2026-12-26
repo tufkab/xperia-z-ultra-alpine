@@ -1,0 +1,7 @@
+/* C6806 removable microSD only. Keep the internal eMMC untouched. */
+&sdhc_2 {
+	bus-width = <1>;
+	max-frequency = <20000000>;
+	no-1-8-v;
+	sdhci-caps-mask = <7 0x00200000>;
+};
