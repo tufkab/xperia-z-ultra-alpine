@@ -22,3 +22,5 @@ Earlier tests of the underlying Wi-Fi service demonstrated a 2.4 GHz connection 
 The GTK interface talks to a local service over a restricted Unix socket. It relies on the existing wpa_supplicant and DHCP services. The public base bundle includes Wi-Fi service examples. To recreate the panel control, a reader still needs the selector application and its local service, package requirements, socket permissions, launcher placement and startup instructions.
 
 A fresh installation should be checked for both a working panel control and a successful connection after reboot. See [Owner prerequisites and rebuild gaps](owner-prerequisites.md).
+
+For dependencies, assumptions and open checks, see [Wi-Fi selector integration](wifi-selector-integration.md).
