@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [Source map](artifacts.md)
 
-The following results come from development reports for one C6806. Each checkpoint used a specific configuration. Only the archive and documentation checks were repeated for this source snapshot.
+The following results come from development reports and tool output from the main Xperia Codex chat for one C6806. Each checkpoint used a specific configuration. Only the archive and documentation checks were repeated for this source snapshot.
 
 ## Earlier checkpoints through microSD startup
 
@@ -54,7 +54,7 @@ The installed image matched the temporary trial by SHA-256. After reboot, Xorg a
 
 Mesa reported OpenGL 3.1 and OpenGL ES 3.0. Two startup MDP5 underruns were logged. Thermal cooling registration was observed, but sustained throttling, browser acceleration and application performance remain unverified. See the [graphics test and integration notes](Togari-Adreno-source/README.md).
 
-## Experimental media work in RAM only
+## Camera previews in RAM
 
 The installed Adreno image remained in place. A later temporary XZ build reached the desktop. Both front and rear sensors produced live previews confirmed on the handset. The quality and accelerated viewer changes were loaded into the running RAM session.
 
@@ -68,4 +68,12 @@ These are short measurements of processed preview frames. Capture and rendering 
 
 An earlier capture attempt produced 7,688 cumulative fault interrupts. Later guarded runs with adjusted clocks and bandwidth added no further SMMU faults during the benchmark. An earlier camera test also froze the handset. Long-term safety and stability are unresolved. The last packaged camera image passed offline checks only and was never reported booted or flashed. Neither source archive contains this camera work.
 
-A later development report described a temporary Venus kernel trial using Togari Video: 1920×1080 at 30 fps for 60 seconds, with 1,800/1,800 frames, zero dropped frames or decoder memory faults, and stereo AAC. VLC 3.0.21 and Togari Video were reported installed persistently, but the Venus decoder kernel was still running from RAM. Permanent hardware decoding and post-reboot behavior remain unverified. VLC hardware decoding had compatibility issues. No decoded-frame comparison or browser video acceleration has been established. Autofocus, photo saving, cellular service, GPS, other variants, repeated recovery cycles and Android rollback remain unverified. The two prepared source archives predate the Venus/player work.
+Autofocus and photo saving remain unverified.
+
+## Venus hardware decoding
+
+**Temporary RAM trial.** VLC 3.0.21 and Togari Video were installed persistently, while the kernel providing Venus support ran from RAM. Togari Video rendered all 1,800 frames of a 60-second H.264 clip at 1920 × 1080 and 30 fps with stereo AAC. The report recorded zero dropped frames and zero decoder memory faults. VLC displayed video using software decoding, but forcing its V4L2 codec stalled playback.
+
+**Later installed test.** Tool output from the main Xperia Codex chat recorded a successful boot write and reboot followed by automatic Venus startup. The internal playback check passed with 300 rendered frames of 1080p H.264 video and AAC audio. A separate check matched all 150 hardware-decoded frame checksums to the corresponding software reference checksums.
+
+The [Venus results](venus-trial.md) cover one prepared handset. The one-minute run belongs to the RAM trial. Both prepared source archives predate the Venus and Togari Video work. Other codecs, browser video acceleration, long-run stability and an independent clean rebuild remain unverified. Cellular service, GPS, other variants, repeated recovery cycles and Android rollback also remain unverified.
