@@ -26,5 +26,6 @@ The reports cover different builds of one handset. A result on an earlier build 
 - [Recovery](recovery.md) explains the rescue options and why Android rollback remains unverified.
 - [Source inventory and licensing](artifacts.md) lists the archives, checksums, provenance and exclusions.
 - [Later source candidates](upload-candidate/SOURCE-MAP.md) and [camera candidates](camera-upload-candidate/MANIFEST.md) are unverified and do not provide a complete rebuild.
+- [Boot and rootfs candidates](boot-rootfs-candidates/SOURCE-MAP.md) are unverified and do not provide a complete installation.
 
 Start with the [base source](Togari-source/README.md) for kernel patches 0001–0004, the original display path, audio and service examples. The [Adreno addendum](Togari-Adreno-source/README.md) builds on it with patches 0005–0007 and the Xorg input helper. The base README describes the earlier Xvnc configuration.
