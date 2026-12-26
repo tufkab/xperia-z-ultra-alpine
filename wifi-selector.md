@@ -1,6 +1,6 @@
 # Choosing a Wi-Fi network in Xfce
 
-The 26 December 2026 report describes a graphical Wi-Fi selector on the Xperia Z Ultra's **installed Alpine desktop**. The owner joined a new network from the phone and the system established a default route over Wi-Fi. Automatic startup of the selector after a reboot still needs confirmation.
+The 26 December 2026 report describes a graphical Wi-Fi selector on the Xperia Z Ultra's **installed Alpine desktop**. It records a successful join from the phone and a default route over Wi-Fi. The startup check that passed in the main Xperia Codex chat includes a check for the selector's socket. Opening the panel control and joining a network after reboot still need confirmation.
 
 ## If the selector is already installed
 

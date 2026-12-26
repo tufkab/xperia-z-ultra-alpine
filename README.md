@@ -13,7 +13,8 @@ This is a collection of development sources and hardware test results. There is 
 | Earlier microSD startup | The internal boot partition supplied Linux and the loader. The card supplied a desktop archive. Xfce ran in RAM and lost session changes at shutdown. |
 | Internal Alpine installation | Linux mounted the reformatted userdata partition read-write as the root filesystem. Xfce started with no card or cable. The first desktop used local Xvnc. |
 | Installed graphics upgrade | Xorg, Glamor and Mesa Freedreno rendered the 1920 × 1080 desktop on FD330. Xvnc remained available as a fallback. |
-| Temporary camera experiments | Live front and rear previews worked in RAM. The installed Adreno boot image remained in place. Hardware video decoding is unresolved. |
+| Temporary camera and video trials | Both cameras produced live previews in RAM. A separate temporary Venus trial played a one-minute H.264 clip while the earlier Adreno installation remained in place. |
+| Later installed Venus test | Tool output from the main Xperia Codex chat showed automatic Venus startup after a boot update and reboot. The player rendered 300 frames of 1080p H.264 with AAC. A separate comparison matched all 150 hardware-decoded frames to the software reference. |
 
 The reports cover different builds of one handset. A result on an earlier build does not certify every later configuration or another panel revision.
 
@@ -21,6 +22,7 @@ The reports cover different builds of one handset. A result on an earlier build 
 
 - [Setup and build limits](setup.md) explains the storage layout, startup behavior and component dependencies.
 - [Hardware evidence](verification.md) separates installed checks, RAM trials and open questions.
+- [Venus playback results](venus-trial.md) separates the two video tests. [Owner prerequisites](owner-prerequisites.md) lists what a person still needs to rebuild the system.
 - [Recovery](recovery.md) explains the rescue options and why Android rollback remains unverified.
 - [Source inventory and licensing](artifacts.md) lists the archives, checksums, provenance and exclusions.
 

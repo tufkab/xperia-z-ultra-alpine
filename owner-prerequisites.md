@@ -18,6 +18,6 @@ Start with `setup.md` and `Togari-source/docs/build.md` for the base kernel, dis
 | --- | --- |
 | Reach a temporary Linux desktop | A boot packaging guide, initial RAM filesystem recipe, hardware input checks and a tested temporary startup procedure. |
 | Start Alpine on internal storage | A verified storage preparation and recovery procedure, an ARMv7 package manifest, root filesystem construction and startup instructions, and service permissions and ordering. |
-| Use the later desktop features | The [Wi-Fi selector](wifi-selector.md) needs its application and service integration. The [Venus trial](venus-trial.md) needs a separate working boot configuration. Camera preview also lacks a public build recipe. |
+| Use the later desktop features | The [Wi-Fi selector](wifi-selector.md) needs its application and service integration. The main Xperia Codex chat recorded a [Venus playback](venus-trial.md) pass after reboot on the test phone. The build and startup recipe is missing. Camera preview also lacks a public build recipe. |
 
 The complete sequence has yet to be verified from a clean checkout. Treat the reported results as checkpoints for individual configurations.
