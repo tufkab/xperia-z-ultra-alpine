@@ -1,0 +1,35 @@
+--- a/drivers/iio/adc/qcom-spmi-iadc.c
++++ b/drivers/iio/adc/qcom-spmi-iadc.c
+@@ -312,7 +312,8 @@
+ {
+ 	struct iadc_chip *iadc = iio_priv(indio_dev);
+ 	s32 isense_ua, vsense_uv;
+-	u16 adc_raw, vsense_raw;
++	u16 adc_raw;
++	s32 vsense_raw;
+ 	int ret;
+ 
+ 	switch (mask) {
+@@ -328,7 +329,7 @@
+ 		vsense_uv = vsense_raw * IADC_REF_GAIN_MICRO_VOLTS;
+ 		vsense_uv /= (s32)iadc->gain - iadc->offset[chan->channel];
+ 
+-		isense_ua = vsense_uv / iadc->rsense[chan->channel];
++		isense_ua = div_s64((s64)vsense_uv * 1000000, iadc->rsense[chan->channel]);
+ 
+ 		dev_dbg(iadc->dev, "off %d gain %d adc %d %duV I %duA\n",
+ 			iadc->offset[chan->channel], iadc->gain,
+--- a/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
++++ b/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
+@@ -16,3 +16,11 @@
+ };
+ #include "togari-touch.dtsi"
+ #include "togari-display.dtsi"
++
++/* C6806 removable microSD only. Keep the internal eMMC untouched. */
++&sdhc_2 {
++	bus-width = <1>;
++	max-frequency = <20000000>;
++	no-1-8-v;
++	sdhci-caps-mask = <7 0x00200000>;
++};

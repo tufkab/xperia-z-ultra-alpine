@@ -1,0 +1,19 @@
+--- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
++++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
+@@ -221,6 +221,16 @@
+ 		const struct msm_format *format;
+ 		struct mdp5_kms *mdp5_kms = get_kms(plane);
+ 		uint32_t blkcfg = 0;
++
++		/*
++		 * A duplicated plane can carry old pipe pointers across
++		 * suspend. Disable released their private map and SMP blocks.
++		 * Reallocate through the normal atomic path on resume.
++		 */
++		if (state->state->duplicated && !plane_enabled(old_state)) {
++			mdp5_state->hwpipe = NULL;
++			mdp5_state->r_hwpipe = NULL;
++		}
+ 
+ 		format = msm_framebuffer_format(state->fb);
+ 		if (MSM_FORMAT_IS_YUV(format))

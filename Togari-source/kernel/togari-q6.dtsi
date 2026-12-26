@@ -1,0 +1,26 @@
+/* Services verified on the C6806 by AVCS_GET_VERSIONS. */
+&remoteproc_adsp {
+ smd-edge {
+  apr {
+   compatible = "qcom,apr";
+   qcom,smd-channels = "apr_audio_svc";
+   qcom,domain = <4>;
+   #address-cells = <1>;
+   #size-cells = <0>;
+   service@3 { compatible = "qcom,q6core"; reg = <3>; };
+   service@4 { compatible = "qcom,q6afe"; reg = <4>; };
+   service@7 {
+    compatible = "qcom,q6asm";
+    reg = <7>;
+    pcm {
+     compatible = "sony,togari-q6-pcm";
+     reset-gpios = <&tlmm 63 1>;
+     vdd-buck-supply = <&pm8941_s2>;
+     vdd-io-supply = <&pm8941_s3>;
+     vdd-core-supply = <&pm8941_l1>;
+    };
+   };
+   service@8 { compatible = "qcom,q6adm"; reg = <8>; };
+  };
+ };
+};

@@ -2,7 +2,13 @@
 
 [Project overview](README.md) · [Setup](setup.md)
 
-**A missing card does not restore Android.** The installed loader test changed the boot partition. The reports describe two distinct recovery routes, temporary Linux startup through Fastboot and an earlier same-build Sony service repair. A return from the installed Linux configuration to Android has not been demonstrated.
+**Android rollback remains untested.** The reported internal installation reformatted Android userdata as an Alpine root filesystem. Neither removing the card nor restoring the original boot image returns the handset to its former state.
+
+## Linux recovery options
+
+The installed Adreno build retains an Xvnc fallback for failed graphics startup. The earlier audio build is a private fallback candidate. No complete downgrade test is documented. A failed internal storage check can leave a RAM console. The paired temporary SD loader can run a separate RAM desktop while leaving the internal root unmounted. These options depend on previously prepared private materials.
+
+The media experiments used temporary images. Two superseded gzip builds overlapped the device tree during kernel relocation. Do not use them. A later XZ trial reached Linux. The final bundled camera preview image was checked offline only.
 
 ## If Xfce fails to appear during microSD startup
 
@@ -25,7 +31,7 @@ The archive passed integrity checks and 5,404 available system files matched a p
 
 ## Untested rollback
 
-**Internal installation in progress.** The installation thread reports that Android userdata was reformatted as ext4 for Alpine. The earlier repair retained user data at that time only. The new boot image is still being built, and the planned card-free RAM test would not establish rollback.
+The earlier S1 repair retained data at that time. The subsequent ext4 format replaced Android apps and userdata and did not securely erase every unused sector. Keep all storage captures private.
 
 The earlier microSD loader report described a possible boot-only rollback using the same handset’s verified original 20 MiB boot image. That proposal assumed the remaining Android partitions were intact. The reported userdata format means that assumption no longer holds. Verify the partition layout and backup integrity independently before considering recovery. Restoring boot alone cannot undo the format or recover erased userdata.
 

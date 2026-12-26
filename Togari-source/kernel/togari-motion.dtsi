@@ -1,0 +1,17 @@
+/* Sony C6806 sensor bus 12. Bosch 12-bit ID 0xfa, I2C address 0x18. */
+&rpm_requests {
+ regulators-1 {
+  pm8941_lvs1: lvs1 {};
+ };
+};
+&blsp2_i2c6 {
+ status = "okay";
+ clock-frequency = <100000>;
+ accelerometer@18 {
+  compatible = "bosch,bma255";
+  reg = <0x18>;
+  vdd-supply = <&pm8941_l18>;
+  vddio-supply = <&pm8941_lvs1>;
+  mount-matrix = "1", "0", "0", "0", "1", "0", "0", "0", "1";
+ };
+};

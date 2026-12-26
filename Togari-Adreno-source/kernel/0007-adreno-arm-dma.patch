@@ -1,0 +1,33 @@
+--- a/drivers/gpu/drm/msm/adreno/adreno_device.c
++++ b/drivers/gpu/drm/msm/adreno/adreno_device.c
+@@ -7,6 +7,9 @@
+  */
+ 
+ #include "adreno_gpu.h"
++#ifdef CONFIG_ARM_DMA_USE_IOMMU
++#include <asm/dma-iommu.h>
++#endif
+ 
+ bool hang_debug = false;
+ MODULE_PARM_DESC(hang_debug, "Dump registers when hang is detected (can be slow!)");
+@@ -264,6 +267,20 @@
+ 
+ 	int ret;
+ 
++	/* The 32-bit ARM DMA setup already attached its own paging domain.
++	 * Release that unused mapping before MSM creates the GPU address space.
++	 * There has been no DMA at probe. The GPU still requires its SMMU.
++	 */
++#ifdef CONFIG_ARM_DMA_USE_IOMMU
++	if (of_device_is_compatible(pdev->dev.of_node, "qcom,adreno-330.1") &&
++	    to_dma_iommu_mapping(&pdev->dev)) {
++		struct dma_iommu_mapping *mapping = to_dma_iommu_mapping(&pdev->dev);
++
++		arm_iommu_detach_device(&pdev->dev);
++		arm_iommu_release_mapping(mapping);
++		dev_info(&pdev->dev, "released early ARM DMA mapping for MSM GPU domain\n");
++	}
++#endif
+ 	ret = component_add(&pdev->dev, &a3xx_ops);
+ 	if (ret)
+ 		return ret;

@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+: "${desktop_user:?Set desktop_user to the local desktop account}"
+m=/lib/modules/$(uname -r)/togari
+bt=/sys/firmware/devicetree/base/soc/remoteproc@fb204000/smd-edge/wcnss/bluetooth
+test "$(tr -d '\0' < "$bt/status")" = okay || exit 0
+chgrp "$desktop_user" /dev/rfkill
+chmod 640 /dev/rfkill
+mkdir -p /run/dbus
+test -S /run/dbus/system_bus_socket || dbus-daemon --system
+for mod in ecc ecdh_generic bluetooth rfcomm uhid hidp btqca btqcomsmd; do
+ grep -q "^$mod " /proc/modules || insmod "$m/$mod.ko"
+done
+for i in $(seq 1 50); do
+ test ! -d /sys/class/bluetooth/hci0 || break
+ sleep 1
+done
+test -d /sys/class/bluetooth/hci0
+if ! pidof bluetoothd >/dev/null; then
+ setsid /usr/lib/bluetooth/bluetoothd --configfile=/etc/togari/bluez.conf --nodetach --noplugin=sap,network </dev/null >/run/bluez.log 2>&1 &
+fi
+for i in $(seq 1 12); do
+ if timeout 4 bluetoothctl show 2>/dev/null | grep -q 'Powered:'; then
+  echo "Controller ready"
+  exit 0
+ fi
+ sleep 1
+done
+exit 1

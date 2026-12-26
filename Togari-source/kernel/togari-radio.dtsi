@@ -1,0 +1,50 @@
+/* Sony C6806, Qualcomm Pronto v2 + 48 MHz WCN3680. */
+&tlmm {
+	togari_wlan: togari-wlan-state {
+		pins = "gpio36", "gpio37", "gpio38", "gpio39", "gpio40";
+		function = "wlan";
+		drive-strength = <6>;
+		bias-pull-down;
+	};
+};
+
+&pronto {
+	status = "okay";
+	vddmx-supply = <&pm8841_s1>;
+	vddpx-supply = <&pm8941_s3>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&togari_wlan>;
+	iris {
+		vddxo-supply = <&pm8941_l6>;
+		vddrfa-supply = <&pm8941_l11>;
+		vddpa-supply = <&pm8941_l19>;
+		vdddig-supply = <&pm8941_s3>;
+	};
+	smd-edge {
+		qcom,remote-pid = <4>;
+		label = "pronto";
+		wcnss {
+			status = "okay";
+			bluetooth { status = "disabled"; };
+			wifi {
+				interrupts = <GIC_SPI 145 IRQ_TYPE_LEVEL_HIGH>,
+					     <GIC_SPI 146 IRQ_TYPE_LEVEL_HIGH>;
+				/* Supply a unique local-mac-address for your device. */
+			};
+		};
+	};
+};
+
+&pronto {
+ smd-edge {
+  wcnss {
+   bluetooth {
+    status = "okay";
+    /* Supply a unique local-bd-address for your device. */
+   };
+  };
+ };
+};
+&remoteproc_adsp {
+ status = "okay";
+};

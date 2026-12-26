@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+test "$(uname -r)" = 6.13.2-togari3
+test "$(cat /sys/firmware/devicetree/base/soc/remoteproc@fb204000/status | tr -d '\0')" = okay
+m=/lib/modules/$(uname -r)/togari
+for mod in libarc4 cfg80211 mac80211 qcom_pil_info qcom_common wcn36xx qcom_wcnss_pil; do
+ grep -q "^$mod " /proc/modules || insmod "$m/$mod.ko"
+done
+for i in $(seq 1 26); do
+ test ! -e /sys/class/net/wlan0 || break
+ sleep 1
+done
+test -e /sys/class/net/wlan0
+ip link set wlan0 up

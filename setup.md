@@ -1,14 +1,33 @@
-# Setup and startup
+# Setup and build limits
 
-[Project overview](README.md) · [Recovery](recovery.md)
+[Project overview](README.md) · [Hardware evidence](verification.md) · [Recovery](recovery.md)
 
-## Starting the demonstrated microSD configuration
+## Installed configuration on the test handset
 
-**Internal installation in progress.** The separate installation thread reports Alpine on reformatted Android userdata. Formatting is destructive and is not a step in the microSD procedure below. The internal boot image is still being built. A temporary RAM test with the card removed is planned. The following steps describe the earlier test configuration only.
+These notes describe an already prepared C6806. A stock phone cannot use these steps to install Alpine. Formatting the former Android userdata partition replaced the apps and user data there. The project provides no partitioning or flashing procedure.
+
+1. The installed handset started with Power alone, without a USB cable or microSD. The initial RAM filesystem checked the internal device, geometry, partition name and filesystem identity before mounting the existing ext4 root read-write. A failed storage check led to a diagnostic RAM console.
+2. The loader switched to Alpine on eMMC. The desktop account logged in automatically. Files in the home directory could persist while temporary files under `/tmp` and `/run` remained in RAM.
+3. The touch build added Onboard, Firefox ESR, accelerometer rotation and Power-button suspend-to-idle. Sleep did not lock the session. The later graphics build used local Xorg with a dedicated touch helper. A tap acts as a pointer click.
+4. Save work before shutdown or restart. USB power may trigger a restart after shutdown. Normal cable removal does not power off the phone.
+
+## Building the development components
+
+The [base build notes](Togari-source/docs/build.md) target `msm8974-mainline/linux` at `v6.13.2-msm8974`. The development environment used Alpine arm64, Clang 19.1.7, `ARCH=arm` and `LLVM=1` for the ARMv7 target. Work in a disposable kernel checkout. Some module steps replace symbol files.
+
+- **Base system.** Patches 0001–0004 cover display and touch, SD and current measurement, Wi-Fi and MDP5 resume. Generate the panel header locally from a matching stock Novatek device tree. The radio fragment deliberately omits hardware addresses. Keep provisioned fragments and credentials private.
+- **Desktop and audio.** The base client connects to a local Xvnc Unix socket. The service examples assume particular module paths, a desktop account, D-Bus, helper programs and matching DSP services. They require integration into an existing root filesystem.
+- **Accelerated desktop.** Follow the [GPU notes](Togari-Adreno-source/README.md) after the base patches. Apply 0005–0007 in order, use the GPU configuration and fragment, and rebuild the kernel, device tree and all modules together. The release string alone cannot establish module compatibility. Xorg requires the dedicated input helper, local authorization and correct device permissions.
+
+The build depends on independently supplied device firmware, calibration and panel inputs. Boot packaging, root filesystem construction, private console pairing, provisioning and full service integration remain outside the bundles. The complete sequence has not been replayed from the staged sources.
+
+## Earlier microSD configuration
+
+The following steps applied with the earlier SD loader image or its paired temporary rescue equivalent. Inserting a card alone does not switch the installed eMMC system to this configuration.
 
 These steps assume a C6806 already prepared with the tested Linux boot image and matching microSD. A stock phone and an arbitrary ext4 card do not meet those conditions.
 
-1. Start with the phone off and the prepared card inserted. Press Power normally. The reported cold start used battery power alone.
+1. Start with the phone off and the prepared card inserted. With the earlier installed SD loader, press Power normally. Temporary rescue instead requires the paired Fastboot route. The reported cold start used battery power alone.
 2. Allow a few minutes for the test pattern to give way to Xfce. The pattern appears before the desktop package has finished loading.
 3. Tap the menu to check input. If the pattern persists, check the card and package through the paired diagnostic console as described in [Recovery](recovery.md). Decline any prompt to format the card.
 4. Export anything worth keeping and check the external copy before shutting down. The earlier USB viewer had a tested export helper. An equivalent export workflow for this startup configuration remains unverified.
@@ -22,13 +41,3 @@ The loader mounts ext4 with `ro,noload,nodev,nosuid,noexec`, avoiding journal re
 
 The card controller used **20 MHz, one data line and 3.3 V**. At 200 MHz SDR104, command and data timeouts occurred during the writable mount. At the reduced speed the filesystem passed read-only checks before and after staging, and the archive matched after remount. Large writes had still stalled in earlier testing. Keep a separate copy of important data.
 
-## Build record for developers
-
-The tested port used the `msm8974-mainline/linux` tree at `v6.13.2-msm8974`. An Alpine arm64 build environment used Clang 19.1.7 with `ARCH=arm` and `LLVM=1` for the 32-bit target.
-
-1. The reports give the patch order as `Togari-6.13.2.patch` followed by `Togari-SD-additions.patch`, with `Togari-6.13.2.config`. The local overlay build is a separate way to supply the driver sources. Avoid applying both the overlay and equivalent patch changes.
-2. The first patch covers display, touch and backlight work. The second changes the removable controller configuration and signed current measurement. The tested SD package reused the display kernel binary with updated device trees and separate measurement modules.
-3. The packer used an Android boot header, Qualcomm QCDT v2 entries and a paired initial RAM filesystem. Local checks covered the header, payloads, both device trees and RAM archive. The desktop archive was assembled separately.
-4. Temporary Fastboot sessions exercised the display and card paths before the installed start. For the USB-fed desktop the host had to remain connected through transfer. For the SD-fed desktop the card supplied that payload.
-
-The [source inventory](artifacts.md) identifies missing release inputs. A clean build on another host, independent pairing and a generic card preparation procedure have yet to be demonstrated. The build record alone cannot reproduce a working kit.

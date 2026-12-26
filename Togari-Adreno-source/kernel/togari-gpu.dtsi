@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* GPU SMMU node adapted from Dmitry Baryshkov's MSM8974 v2, 18/18. */
+&{/soc} {
+		gpu_iommu: iommu@fdb10000 {
+			compatible = "qcom,msm8974-gpu-smmu", "arm,smmu-v1";
+			reg = <0xfdb10000 0x10000>;
+			#iommu-cells = <1>;
+			#global-interrupts = <2>;
+			/* context faults are signalled on context interrupt 1 only */
+			interrupts = <GIC_SPI 229 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 231 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 241 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 241 IRQ_TYPE_LEVEL_HIGH>;
+
+			clocks = <&mmcc OXILICX_AHB_CLK>,
+				 <&mmcc OXILICX_AXI_CLK>,
+				 <&mmcc OXILI_GFX3D_CLK>;
+			clock-names = "iface", "bus", "tbu";
+			power-domains = <&mmcc OXILICX_GDSC>;
+		};
+};
+&gpu {
+	iommus = <&gpu_iommu 0>;
+	status = "okay";
+};
+&gpu {
+ #cooling-cells = <2>;
+};
+
+&{/thermal-zones/gpu-top-thermal} {
+ trips {
+  togari_gpu_top: trip-passive {
+   temperature = <72000>;
+   hysteresis = <5000>;
+   type = "passive";
+  };
+ };
+ cooling-maps {
+  map-gpu {
+   trip = <&togari_gpu_top>;
+   cooling-device = <&gpu 0 2>;
+  };
+ };
+};
+&{/thermal-zones/gpu-bottom-thermal} {
+ trips {
+  togari_gpu_bottom: trip-passive {
+   temperature = <72000>;
+   hysteresis = <5000>;
+   type = "passive";
+  };
+ };
+ cooling-maps {
+  map-gpu {
+   trip = <&togari_gpu_bottom>;
+   cooling-device = <&gpu 0 2>;
+  };
+ };
+};

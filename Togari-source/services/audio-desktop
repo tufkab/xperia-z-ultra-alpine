@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+pulseaudio --check || pulseaudio --start --exit-idle-time=-1
+if ! pactl list short sinks | grep -qw togari_speaker; then
+ pactl load-module module-alsa-sink device=hw:Togari sink_name=togari_speaker format=s16le rate=48000 channels=2 channel_map=front-left,front-right tsched=0 mmap=0 fragments=4 fragment_size=4096 sink_properties=device.description=Togari_Speaker
+fi
+if ! pactl list short sources | grep -qw togari_mic; then
+ pactl load-module module-alsa-source device=hw:Togari source_name=togari_mic format=s16le rate=48000 channels=1 channel_map=mono tsched=0 mmap=0 fragments=4 fragment_size=4096 source_properties=device.description=Togari_Microphone
+fi
+if ! test -e "$HOME/.config/pulse/togari-ready"; then
+ pactl set-default-sink togari_speaker
+ pactl set-default-source togari_mic
+ pactl set-sink-volume togari_speaker 75%
+ pactl set-source-volume togari_mic 100%
+ touch "$HOME/.config/pulse/togari-ready"
+fi
+pactl list short sinks
+pactl list short sources
+echo 'Desktop audio ready'

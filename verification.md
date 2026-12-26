@@ -2,9 +2,9 @@
 
 [Project overview](README.md) · [Source map](artifacts.md)
 
-The table summarizes the 24–25 December 2026 project reports. The later internal installation update is recorded separately below. Each row describes a different test configuration. A successful test in one row does not establish the same behavior in another.
+The following results come from development reports for one C6806. Each checkpoint used a specific configuration. Only the archive and documentation checks were repeated for this source snapshot.
 
-## From the first probe to a standalone display
+## Earlier checkpoints through microSD startup
 
 | Checkpoint | Evidence and scope |
 | --- | --- |
@@ -15,7 +15,7 @@ The table summarizes the 24–25 December 2026 project reports. The later intern
 | 25 Dec · temporary SD loader | Fastboot supplied the initial image. The desktop appeared after the cable was removed during the card read. The report recorded 105 touch interrupts and at least 100 pointer events. |
 | 25 Dec · installed loader with card | The boot image readback matched all 13,099,008 image bytes. The check excluded unused partition space. A power-button start on battery reached Xfce with the card inserted. Touch was confirmed in an installed session. |
 
-## Display and input
+## Earlier Xvnc display and input
 
 MSM DRM drives the panel through MDP5 and four DSI lanes. The working Novatek profile combines lane settings, PHY timing, low-power commands and a longer sleep-out delay. Several parameters changed together, so the evidence cannot isolate a single fix for the black screen.
 
@@ -28,18 +28,44 @@ The PM8941 WLED correction changed the spacing between two-byte brightness write
 - Earlier writable SD tests produced five ext4 errors. After journal recovery, two 16 MiB files matched on direct reads. A later synchronized 16 MiB write took 43.6 seconds and added two timeouts even at 20 MHz. The cause remains unresolved. The successful archive load exercises a narrower, read-only workload.
 - On computer USB, Linux reported charging and all 16 battery-current samples over 31 seconds were positive, with a median of 359 mA. The input current ceiling is separate from measured battery current. Treat the sensor readings as engineering estimates. Battery capacity, charging to full, thermal behavior over long sessions and standalone wall charging remain unverified.
 
-## Internal installation in progress
+## Installed results on internal storage
 
-The separate installation thread reported these results for the Android userdata partition.
+### Boot and persistence
 
-- The partition was formatted as ext4 and passed five filesystem checks.
-- Alpine 3.22.8 and 199 packages were installed there. About 11 GiB remained free.
-- The startup scripts and display program passed readback checks. Those checks confirm file contents only. They do not demonstrate that the programs ran from internal storage.
+The former Android userdata partition was formatted as ext4 and passed five filesystem checks. The initial installation contained Alpine 3.22.8 and 199 packages. Startup scripts and the display program passed readback checks. About 11 GiB remained free.
 
-The boot image for this installation is being built. The next planned step is a temporary RAM test with the microSD removed.
+A temporary boot with the card removed reached Xfce. The subsequent boot partition write matched the image by readback. The installed session reported a clean, writable eMMC root and Xfce on the LCD at 26.59 seconds of kernel uptime. A file survived reboot with an identical SHA-256. A separate power-button start after shutdown reached Xfce with working touch and neither USB nor microSD connected. This establishes one persistence check and a standalone start. It does not establish long-term storage reliability.
 
-## Planned or unverified
+### Desktop, radios and sound
 
-No card-free boot, persistence across reboot or Android rollback has been demonstrated. Further checks include confirming that the loader selects the intended partition by name, verifying writes by readback, checking filesystem integrity after clean shutdown and repeating cold starts without a card or USB. A saved file and setting should survive those starts. Copying an archive into internal storage would not by itself demonstrate persistence. Formatting userdata puts existing Android data at risk.
+| Feature | Reported evidence | Limit |
+| --- | --- | --- |
+| Touch and motion | Native portrait and landscape, BMA255 rotation, Onboard and typing in Firefox ESR. The installed build detected the accelerometer and Power listener. | The host mapping test covered four angles. Physical tests covered fewer orientations. |
+| Sleep | Power sleep and wake worked in the touch trial. The graphics trial passed another 1,200 pixel checks after suspend-to-idle. | Deep suspend, overnight drain and lock-screen security were not established. |
+| Wi-Fi | Installed WPA2 association on 2.4 GHz, DHCP, DNS and a checksum-verified download. The later touch snapshot reports reconnection after sleep. | 5 GHz scanning only. Channel 144 excluded. No enterprise, WPA3-only or roaming result. |
+| Bluetooth | BlueZ and Blueman discovered peers while Wi-Fi was connected. Bluetooth started after reboot. | No peer pairing, A2DP playback or headset microphone test. |
+| Built-in audio | A listener heard the speaker sweep. The microphone captured an ordered sweep through ALSA and PulseAudio at 48 kHz. After a clock fix, reboot verified service startup, silent playback and PCM suspension. | The audible and acoustic tests preceded the fix. One earlier SLIMbus warning remains relevant. No calibrated latency, long playback or wired headset result. |
 
-Other open questions include recovery after installation, repeated power cycles, suspend and resume, accelerated graphics, other LCD variants and long-term stability. The reviewed tests establish no support claim for Wi-Fi, Bluetooth, cellular service, audio, cameras or GPS.
+See the [base validation notes](Togari-source/docs/validation.md) for measurement details. The optional acoustic test activates a speaker and microphone. The source snapshot includes no recordings.
+
+### Installed Adreno 330 graphics
+
+The installed image matched the temporary trial by SHA-256. After reboot, Xorg and Glamor ran Xfce at 1920 × 1080 using Mesa 25.1.9 Freedreno FD330. The test checked four pixels per draw across 300 shader draws. All 1,200 checks passed with zero SMMU faults. Wi-Fi associated, Bluetooth powered up and PulseAudio listed the speaker and microphone. Those service checks do not repeat acoustic or peer tests.
+
+Mesa reported OpenGL 3.1 and OpenGL ES 3.0. Two startup MDP5 underruns were logged. Thermal cooling registration was observed, but sustained throttling, browser acceleration and application performance remain unverified. See the [graphics test and integration notes](Togari-Adreno-source/README.md).
+
+## Experimental media work in RAM only
+
+The installed Adreno image remained in place. A later temporary XZ build reached the desktop. Both front and rear sensors produced live previews confirmed on the handset. The quality and accelerated viewer changes were loaded into the running RAM session.
+
+| Sensor mode | GPU preview throughput with sensor color bars |
+| --- | ---: |
+| Rear 1640 × 1232 | 24.45 fps |
+| Front 1976 × 1200 | 17.70 fps |
+| Rear 3280 × 2464 | 8.99 fps |
+
+These are short measurements of processed preview frames. Capture and rendering changed together. Live scene rates varied with exposure. The 8 MP path used strips after a texture allocation failed and produced a reduced preview. These figures do not measure LCD refresh, saved images or video encoding.
+
+An earlier capture attempt produced 7,688 cumulative fault interrupts. Later guarded runs with adjusted clocks and bandwidth added no further SMMU faults during the benchmark. An earlier camera test also froze the handset. Long-term safety and stability are unresolved. The last packaged camera image passed offline checks only and was never reported booted or flashed. Neither source archive contains this camera work.
+
+Venus hardware video decoding remains on hold. Firmware startup attempts failed or lost USB before successful decode was demonstrated. No decoded-frame comparison, browser video acceleration, autofocus or photo saving was established. Cellular service, GPS, other variants, repeated recovery cycles and Android rollback remain unverified.

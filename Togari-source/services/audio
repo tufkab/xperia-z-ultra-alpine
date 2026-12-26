@@ -1,0 +1,55 @@
+#!/bin/sh
+set -eu
+: "${desktop_user:?Set desktop_user to the local desktop account}"
+test -e /sys/firmware/devicetree/base/soc/remoteproc@fe200000/smd-edge/apr/service@7/pcm/compatible || exit 0
+m=/lib/modules/$(uname -r)/togari
+cd "$m/q6"
+load(){
+ grep -q "^$(basename "$1" |tr - _) " /proc/modules || insmod "$1.ko"
+}
+for i in $(seq 1 45); do
+ test ! -e /sys/module/qcom_common || break
+ sleep 1
+done
+for md in qcom_pil_info qcom_common qcom_q6v5 qcom_q6v5_pas; do
+ load "$m/$md"
+done
+for i in $(seq 1 15); do
+ test ! -e /sys/bus/rpmsg/devices/*apr_audio_svc*/name || break
+ sleep 1
+done
+for md in qrtr qrtr-smd qmi_helpers qcom_pdr_msg pdr_interface apr q6core q6dsp-common q6afe q6adm q6asm; do
+ load "./$md"
+done
+for i in $(seq 1 15); do
+ test ! -d /sys/bus/platform/devices/fe200000.remoteproc:smd-edge:apr:service@7:pcm || break
+ sleep 1
+done
+test -e /sys/bus/aprbus/devices/aprsvc:service:4:7/driver
+for i in $(seq 1 8); do
+ qp=$(python3 /etc/togari/q6-port.py) || qp=
+ test -z "$qp" || break
+ sleep 1
+done
+test -n "$qp"
+echo "SLIMbus service on port $qp"
+test -e /sys/module/togari_sound || insmod ./togari_sound.ko "qport=$qp"
+for i in $(seq 1 12); do
+ if grep -q ' 0 \[Togari' /proc/asound/cards; then break; fi
+ sleep 1
+done
+grep ' 0 \[Togari' /proc/asound/cards
+for n in timer controlC0 pcmC0D0p pcmC0D0c; do
+ chgrp "$desktop_user" "/dev/snd/$n"
+ chmod 660 "/dev/snd/$n"
+done
+for i in $(seq 1 90); do
+ if test -s /run/user/1000/bus-id && pidof xfce4-panel >/dev/null; then break; fi
+ sleep 1
+done
+test -s /run/user/1000/bus-id
+for i in 1 2 3; do
+ su -s /bin/ash "$desktop_user" -c '/usr/local/bin/as-user /usr/local/bin/togari-audio' && exit 0
+ sleep 3
+done
+exit 1

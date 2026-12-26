@@ -1,0 +1,5 @@
+#!/bin/sh
+export DISPLAY=:1 XAUTHORITY=$(getent passwd 1000 | cut -d: -f6)/.Xauthority HOME=$(getent passwd 1000 | cut -d: -f6) XDG_RUNTIME_DIR=/run/user/1000
+export DBUS_SESSION_BUS_ADDRESS="$(cat "$XDG_RUNTIME_DIR/bus-id")"
+if dbus-send --session --print-reply --dest=org.onboard.Onboard /org/onboard/Onboard/Keyboard org.onboard.Onboard.Keyboard.ToggleVisible >/dev/null 2>&1; then exit; fi
+exec /usr/bin/onboard

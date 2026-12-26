@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+umask 022
+iface=wlan0
+pid=
+stop() {
+ if [ -n "$pid" ]; then
+  kill "$pid" 2>/dev/null || :
+  wait "$pid" 2>/dev/null || :
+  pid=
+  ip -4 addr flush dev wlan0 || :
+ fi
+}
+trap 'stop; exit 0' TERM INT
+while :; do
+ if [ "$(cat /sys/class/net/wlan0/carrier 2>/dev/null)" = 1 ] && wpa_cli -i "$iface" status 2>/dev/null | grep -q '^wpa_state=COMPLETED'; then
+  if [ -z "$pid" ] || ! kill -0 "$pid" 2>/dev/null; then
+   udhcpc -f -i "$iface" -p /run/togari-dhcp.pid -s /usr/share/udhcpc/default.script -t 4 -T 3 -A 15 9>&- >/run/togari-dhcp.log 2>&1 &
+   pid=$!
+  fi
+ else
+  stop
+ fi
+ sleep 3
+done

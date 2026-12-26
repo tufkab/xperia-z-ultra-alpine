@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+node=/sys/firmware/devicetree/base/soc/i2c@f9968000/accelerometer@18
+test -d "$node" || exit 0
+cd /lib/modules/$(uname -r)/togari
+for m in bmc150-accel-core bmc150-accel-i2c; do
+ if ! grep -q "^$(echo "$m"|tr - _) " /proc/modules; then insmod "$m.ko"; fi
+done
+for i in $(seq 1 10); do
+ for dev in /sys/bus/iio/devices/iio:device*; do
+  if test -r "$dev/in_accel_x_raw"; then
+   echo "Accelerometer ready: $(cat "$dev/name")"
+   exit 0
+  fi
+ done
+ sleep .2
+done
+echo "No accelerometer. Starting landscape."

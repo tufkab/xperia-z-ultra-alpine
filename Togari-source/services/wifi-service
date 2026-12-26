@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+umask 077
+exec 9>/run/togari-wifi.lock
+flock -n 9 || exit 0
+export PATH=/sbin:/usr/sbin:/bin:/usr/bin
+test "$(cat /sys/firmware/devicetree/base/soc/remoteproc@fb204000/status 2>/dev/null | tr -d '\0')" = okay || exit 0
+if [ ! -e /sys/class/net/wlan0 ]; then /etc/togari/wifi-load; fi
+ip link set lo up
+ip link set wlan0 up
+iw dev wlan0 set power_save off
+if ! pidof wpa_supplicant >/dev/null; then
+ wpa_supplicant -B -Dnl80211 -i wlan0 -c /etc/wpa_supplicant/togari.conf -P /run/togari-wpa.pid 9>&-
+fi
+exec /etc/togari/wifi-dhcp

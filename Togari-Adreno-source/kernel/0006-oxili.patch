@@ -1,0 +1,60 @@
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+On msm8974 the GPU never initialises: the first hw_init already times
+out waiting for the ringbuffer to drain ("rptr/wptr = F8/12") and fails
+with -EINVAL, while RBBM_HW_VERSION reads back fine. All later attempts
+fail the same way.
+
+The bootloaders power the Oxili GX GDSC on and leave it on, with OXILICX
+off. The core does not run from that state; it needs GX to have been
+collapsed once. Downstream gets this as a side effect: KGSL drops both
+rails at the end of its one-time init, before the first real start.
+Upstream used to get it from genpd powering off unused domains at late
+init, but since that was deferred to ->sync_state(), genpd keeps GX on,
+and by then the GPU and its IOMMU already hold OXILICX, and thus GX, on.
+
+Collapse OXILICX and GX at probe, before the GDSCs are registered, so
+that the first GPU power-up starts from a power-collapsed GX. MSM8226
+has no GX GDSC and is left alone.
+
+Fixes: 13a4b7fb6260 ("pmdomain: core: Leave powered-on genpds on until late_initcall_sync")
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+
+Context adjusted for Linux 6.13.2-msm8974.
+---
+diff --git a/drivers/clk/qcom/mmcc-msm8974.c b/drivers/clk/qcom/mmcc-msm8974.c
+--- a/drivers/clk/qcom/mmcc-msm8974.c
++++ b/drivers/clk/qcom/mmcc-msm8974.c
+@@ -2748,6 +2748,22 @@
+ 	cpp_clk_src.freq_tbl = ftbl_camss_vfe_cpp_clk_msm8226;
+ }
+ 
++#define GDSC_PWR_ON		BIT(31)
++#define GDSC_SW_COLLAPSE	BIT(0)
++
++static void mmcc_msm8974_collapse_gdsc(struct device *dev, struct regmap *regmap,
++				       struct gdsc *sc)
++{
++	u32 val;
++	int ret;
++
++	regmap_update_bits(regmap, sc->gdscr, GDSC_SW_COLLAPSE, GDSC_SW_COLLAPSE);
++	ret = regmap_read_poll_timeout(regmap, sc->gdscr, val,
++				       !(val & GDSC_PWR_ON), 1, 2000);
++	if (ret)
++		dev_warn(dev, "%s GDSC failed to power off\n", sc->pd.name);
++}
++
+ static int mmcc_msm8974_probe(struct platform_device *pdev)
+ {
+ 	struct regmap *regmap;
+@@ -2764,6 +2780,10 @@
+ 	if (desc == &mmcc_msm8974_desc) {
+ 		clk_pll_configure_sr_hpm_lp(&mmpll1, regmap, &mmpll1_config, true);
+ 		clk_pll_configure_sr_hpm_lp(&mmpll3, regmap, &mmpll3_config, false);
++
++		/* The bootloaders leave Oxili GX on; the GPU needs it cycled once */
++		mmcc_msm8974_collapse_gdsc(&pdev->dev, regmap, &oxilicx_gdsc);
++		mmcc_msm8974_collapse_gdsc(&pdev->dev, regmap, &oxili_gdsc);
+ 	} else {
+ 		msm8226_clock_override();
+ 	}

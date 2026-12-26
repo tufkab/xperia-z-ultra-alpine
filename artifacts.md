@@ -1,47 +1,39 @@
-# Artifact inventory and release gaps
+# Source inventory and publication review
 
-[Project overview](README.md) · [Test evidence](verification.md)
+[Project overview](README.md) · [Build limits](setup.md) · [Hardware evidence](verification.md)
 
-Paths below are relative to the original project root containing `outputs/` and `work/`. They identify local sources for review. Only the five Markdown pages belong to this draft. The original reports, code, images and test captures are excluded.
+The two source packages were prepared on 25 December 2026. Their folders are browsable copies of the archive contents. Use the base first. The addendum extends it and cannot build independently. The later camera work appears only in the test summary.
 
-## Evidence map
+| Package | Archive size | Members | Integrity files |
+| --- | ---: | ---: | --- |
+| [Base source](Togari-source/README.md) · [ZIP](Togari-source.zip) | 1,077,186 bytes | 38 | [Archive SHA-256](Togari-source.zip.sha256) · [Member manifest](Togari-source/SHA256SUMS) |
+| [Adreno addendum](Togari-Adreno-source/README.md) · [ZIP](Togari-Adreno-source.zip) | 942,849 bytes | 11 | [Archive SHA-256](Togari-Adreno-source.zip.sha256) · [Member manifest](Togari-Adreno-source/SHA256SUMS) |
 
-| Topic | Report paths |
+The archive checksums match the supplied sidecars. Each member manifest covers every other file in its folder, including the screenshot. Both folders match their ZIPs byte for byte. These comparisons establish consistency with the supplied files. They do not authenticate an upstream release or validate a build.
+
+## Component map
+
+| Source | Contents and dependency |
 | --- | --- |
-| Hardware and milestones | `outputs/Togari.md`, first native Linux boot report (`README.md`) |
-| Android repair and unlock | `outputs/C6806-recovery.md`, `outputs/C6806-bootloader.md` |
-| Fastboot diagnosis | `outputs/Togari-mode-diagnosis.md`, `outputs/Togari-GPIO81.md` |
-| Early desktop and storage tests | `outputs/Togari-Alpine.md` |
-| Sony kernel baseline and port assessment | `outputs/Togari-LCD.md`, `outputs/Togari-6.13-feasibility.md` |
-| Patched kernel and local display | `outputs/Togari-6.13.2.md` |
-| Card preparation, charging and installed loader | `outputs/Togari-SD-startup.md`, `outputs/Togari-Permanent.md` |
+| [Base kernel](Togari-source/kernel/) | Patches 0001–0004, ARM configuration and motion, radio and Q6 device-tree fragments. The radio template omits handset addresses. |
+| [Audio](Togari-source/audio/) and [services](Togari-source/services/) | External sound driver, clock, microphone and control helpers, plus service examples for wireless, audio, rotation and the keyboard. These assume the tested filesystem layout. |
+| [Desktop](Togari-source/ux/) and [tools](Togari-source/tools/) | Local Xvnc display client, power helper, mapping test, panel generator, audio build and acoustic test tools. |
+| [GPU kernel](Togari-Adreno-source/kernel/) | Patches 0005–0007, replacement kernel configuration and GPU fragment. The kernel and modules must match. |
+| [Xorg integration](Togari-Adreno-source/desktop/) and [pixel test](Togari-Adreno-source/tests/pixels.py) | Local Xorg configuration, input helper and an offscreen rendering check. |
+| [Base desktop screenshot](Togari-source/docs/xfce.png) and [accelerated desktop screenshot](Togari-Adreno-source/renderer.png) | Two 1920 × 1080 captures from the project bundles. The first shows Xfce and system status. The second shows the FD330 renderer and graphics demo. |
 
-The last two reports distinguish the internal boot image used for microSD startup from the SD desktop payload. Earlier statements about an untouched Android boot partition or unavailable LCD apply only to their respective checkpoints.
+## Provenance and licensing
 
-**Internal installation in progress.** The [filesystem and readback results](verification.md) come from a separate progress update. The boot image for that installation is still being built. The planned card-free RAM test has no reported result.
+The base targets the msm8974-mainline Linux tag `v6.13.2-msm8974`. The [base acknowledgments](Togari-source/README.md) identify Sony’s kernel tree as a hardware reference. The packaged first patch omits the stock panel command table found in an earlier development patch. [The generator](Togari-source/tools/panel.py) expects a matching local device tree. Keep the input and generated table private pending rights review.
 
-## Source candidates for a separate review
+The [Adreno notes](Togari-Adreno-source/README.md) identify the upstream MSM8974 IOMMU v2 mailing-list series. Patches 0005 and 0006 adapt patches 16 and 17. The GPU fragment draws on patch 18. Original attribution, public contact details, sign-offs, copyright notices and SPDX identifiers are preserved.
 
-| Component | Source paths | Review needed |
-| --- | --- | --- |
-| Kernel changes and configuration | `outputs/Togari-6.13.2.patch`, `outputs/Togari-SD-additions.patch`, `outputs/Togari-6.13.2.config` | Confirm exact base revision, preserve file notices and review generated panel data inside the first patch. Check configuration for host-specific settings. |
-| Driver overlay and build | `work/port6/port/build.sh`, `work/port6/port/panel-sony-togari.c`, `work/port6/port/togari-display.dtsi`, `work/port6/port/togari-touch.dtsi`, `work/port6/port/max1187x.c`, `work/port6/port/qcom-wled.c` | Separate local changes from full upstream files. Reconcile the overlay with the exported patches and document toolchain dependencies. |
-| Panel command generation | `work/port6/port/togari-commands.h`, `work/port6/commands.py`, `work/port6/src/sony-msm8974-rhine_togari_row.dtsi` | Hold pending provenance review. The report compares 384 initialization packets with a stock binary device tree. Establish rights for the source and generated table separately. |
-| Display and input client | `work/port6/lcd.c`, `work/port6/start-lcd.py`, `work/port6/desktop6.py` | Confirm authorship and license. Document socket, input, framebuffer and backlight assumptions. Remove host and account dependencies. |
-| Image construction and checks (including deployment tools) | `work/port6/image.py`, `work/port6/verify.py`, `work/port6/init`, `gen.py`, `pack.py` | Replace private pairing and machine-specific inputs with a documented local generation process. Test on a clean host. |
-| Card startup | Deployment files `from-card`, `init`, `sd20.dtsi`, `work/port6/boot-card.sh` | Parameterize media checks and expected digests without weakening validation. Document package creation and failure behavior. |
-| Desktop packaging and earlier viewer | `work/desktop/pack.py`, `work/desktop/packages.py`, `work/desktop/install.sh`, `work/desktop/Viewer.swift`, `work/desktop/save.py` | Separate the earlier host viewer from the on-device path. Audit packages, artwork, user defaults and export destinations. |
-| Diagnostics | `work/port6/input-test.py`, `work/port6/backlight-test.py`, `work/port6/meter.py`, `work/port6/power-log.py` | Identify hardware-changing tests and separate them from observation tools. Replace raw output with anonymous summaries. |
+Some files carry GPL-2.0 or GPL-2.0-only notices. No project-wide license is asserted. Confirm redistribution terms for unmarked helpers, driver fragments, Sony-derived hardware settings and dependencies. Review rights to the screenshots and any visible artwork, icons and branding separately. Attribution and checksum verification alone do not grant redistribution rights.
 
-## Keep out of the public tree
+## Evidence and exclusions
 
-- **Private device material** includes pairing inputs, device identifiers, Trim Area records, backups, device dumps and unlock material. Exclude their checksums and all live-session records.
-- **Firmware and executables** include stock firmware packages (FTF), recovery files, packaged tools, boot images, paired images and desktop archives. Also exclude root filesystem archives, APKs, compiled clients and modules.
-- **Raw evidence and launchers** include screenshots, session text, logs, CSV traces, checksum manifests and host launchers. These may reveal accounts, paths, identifiers or local state. Use the summarized findings instead.
-- **Internal installation artifacts** remain excluded. The reported checks cover the filesystem and selected files. They do not demonstrate startup, persistence across reboot or rollback.
+The internal installation, Wi-Fi, touch, audio and Adreno summaries draw on the corresponding project reports dated 25 December. The 26 December media report describes separate RAM trials. The [base validation record](Togari-source/docs/validation.md) predates those trials. Raw reports and logs are excluded because they may contain private context.
 
-## Before releasing source
+No paired boot or recovery images, backups, radio identities, credentials, network profiles, firmware blobs, calibration files, device trees extracted from the handset, root filesystems, compiled modules, camera captures or microphone recordings are included. Firmware references in code and build notes identify external inputs.
 
-Some kernel additions carry GPL-2.0 or GPL-2.0-only SPDX markers. These do not settle the rights to every embedded table, helper, asset or dependency. Preserve applicable notices, confirm the license for original contributions and document upstream revisions. Any future binary proposal needs a component inventory, redistribution review and corresponding source where required. No project-wide license is asserted here.
-
-Remaining gaps include a sanitized source set, pinned package manifest, independent build and pairing instructions, a reproducibility test on another host and a demonstrated rollback. Review the final file list explicitly before any publication.
+Before wider distribution, resolve outstanding license questions, pin dependencies, document independent provisioning and reproduce the build on another host. There is no complete distribution image or tested Android rollback.
