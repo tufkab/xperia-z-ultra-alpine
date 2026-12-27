@@ -1,0 +1,33 @@
+#!/bin/sh
+[ "$(uname -r)" = 6.13.2-togari3 ] && [ -r /stage/layout ] || exit 1
+set -eu
+mount -t configfs configfs /sys/kernel/config
+g=/sys/kernel/config/usb_gadget/togari
+mkdir "$g"; cd "$g"
+echo 0x1d6b >idVendor
+echo 0x0104 >idProduct
+mkdir strings/0x409
+echo Togari >strings/0x409/manufacturer
+echo 'Togari Remote SD' >strings/0x409/product
+# New random session label each boot. No handset or host identity.
+cat /proc/sys/kernel/random/uuid >strings/0x409/serialnumber
+mkdir configs/c.1
+echo 500 >configs/c.1/MaxPower
+mkdir functions/acm.usb0
+ln -s "$g/functions/acm.usb0" configs/c.1/acm.usb0
+for c in /sys/class/udc/*; do
+ [ -e "$c" ] || exit 1
+ echo "${c##*/}" >UDC
+ break
+done
+for i in $(seq 1 10); do
+ if [ -c /dev/ttyGS0 ]; then
+   read n </sys/class/tty/ttyGS0/dev
+   mknod "$1/dev/ttyGS0" c "${n%:*}" "${n#*:}"
+   chmod 600 "$1/dev/ttyGS0"
+   chown 1000:1000 "$1/dev/ttyGS0"
+   exit 0
+ fi
+ sleep 1
+done
+exit 1

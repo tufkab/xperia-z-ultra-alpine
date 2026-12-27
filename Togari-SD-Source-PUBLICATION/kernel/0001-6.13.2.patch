@@ -1,0 +1,563 @@
+diff --git a/arch/arm/boot/dts/qcom/togari-touch.dtsi b/arch/arm/boot/dts/qcom/togari-touch.dtsi
+new file mode 100644
+--- /dev/null
++++ b/arch/arm/boot/dts/qcom/togari-touch.dtsi
+@@ -0,0 +1,50 @@
++// SPDX-License-Identifier: GPL-2.0
++&tlmm {
++	togari_gate: touch-power-state {
++		pins = "gpio85";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++};
++
++&blsp1_i2c2 {
++	togari_ts: touchscreen@48 {
++		compatible = "maxim,max1187x_tsc";
++		reg = <0x48>;
++		interrupt-parent = <&tlmm>;
++		interrupts = <61 IRQ_TYPE_EDGE_FALLING>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&ts_int_pin &togari_gate>;
++		vdd-supply = <&pm8941_l22>;
++		touch_vdd-supply_name = "vdd";
++		tirq-gpio = <&tlmm 61 GPIO_ACTIVE_LOW>;
++		reset-gpio = <&tlmm 85 GPIO_ACTIVE_LOW>;
++		reset_l2h = <0>;
++		enable_resume_por = <1>;
++		defaults_allow = <0>;
++		default_config_id = <0>;
++		default_chip_id = <0>;
++		i2c_words = <128>;
++		coordinate_settings = <4>;
++		panel_margin_xl = <0>;
++		lcd_x = <1080>;
++		panel_margin_xh = <0>;
++		panel_margin_yl = <0>;
++		lcd_y = <1920>;
++		panel_margin_yh = <0>;
++		num_sensor_x = <24>;
++		num_sensor_y = <40>;
++		button_code0 = <0>;
++		button_code1 = <0>;
++		button_code2 = <0>;
++		button_code3 = <0>;
++		touch_pressure_enabled = <1>;
++		touch_size_enabled = <0>;
++		touch_orientation_enabled = <0>;
++		glove_enabled = <0>;
++		report_pen_as_finger = <1>;
++		wakeup_gesture_support = <0>;
++		wakeup_gesture_timeout = <0>;
++	};
++};
+diff --git a/arch/arm/boot/dts/qcom/togari-display.dtsi b/arch/arm/boot/dts/qcom/togari-display.dtsi
+new file mode 100644
+--- /dev/null
++++ b/arch/arm/boot/dts/qcom/togari-display.dtsi
+@@ -0,0 +1,61 @@
++// SPDX-License-Identifier: GPL-2.0
++&pm8941_gpios {
++	togari_reset: lcd-reset-state {
++		pins = "gpio19";
++		function = "normal";
++		power-source = <PM8941_GPIO_S3>;
++		bias-disable;
++		drive-push-pull;
++	};
++};
++
++&tlmm {
++	togari_enable: lcd-enable-state {
++		pins = "gpio46";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++};
++
++&pm8941_wled {
++	default-brightness = <1800>;
++};
++
++&mdss {
++	status = "okay";
++};
++
++&mdss_dsi0_phy {
++	vddio-supply = <&pm8941_l12>;
++	status = "okay";
++};
++
++&mdss_dsi0 {
++	vdd-supply = <&pm8941_lvs3>;
++	vddio-supply = <&pm8941_l12>;
++	vdda-supply = <&pm8941_l2>;
++	status = "okay";
++
++	panel@0 {
++		compatible = "sony,togari-novatek";
++		reg = <0>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&togari_reset &togari_enable>;
++		/* Sony uses raw high for enable, raw low for reset. */
++		enable-gpios = <&tlmm 46 GPIO_ACTIVE_HIGH>;
++		reset-gpios = <&pm8941_gpios 19 GPIO_ACTIVE_LOW>;
++		backlight = <&pm8941_wled>;
++
++		port {
++			togari_panel_in: endpoint {
++				remote-endpoint = <&mdss_dsi0_out>;
++			};
++		};
++	};
++};
++
++&mdss_dsi0_out {
++	remote-endpoint = <&togari_panel_in>;
++	data-lanes = <0 1 2 3>;
++};
+diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts b/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
+--- a/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
++++ b/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
+@@ -14,3 +14,5 @@
+ 	regulator-min-microvolt = <2600000>;
+ 	regulator-max-microvolt = <2600000>;
+ };
++#include "togari-touch.dtsi"
++#include "togari-display.dtsi"
+diff --git a/drivers/input/touchscreen/max1187x.c b/drivers/input/touchscreen/max1187x.c
+--- a/drivers/input/touchscreen/max1187x.c
++++ b/drivers/input/touchscreen/max1187x.c
+@@ -1037,6 +1037,8 @@
+ 	struct data *ts = i2c_get_clientdata(client);
+ 	int ret;
+ 
++	if (!ts->pdata->fw_name)
++		return -EOPNOTSUPP;
+ 	mutex_lock(&ts->fw_mutex);
+ 	if (sysfs_streq(buf, fw_update_mode[MXM_FW_UPDATE_DEFAULT])) {
+ 		ts->fw_update_mode = MXM_FW_UPDATE_DEFAULT;
+@@ -1818,6 +1820,7 @@
+ {
+ 	struct max1187x_pdata *pdata = NULL;
+ 	struct device_node *devnode = dev->of_node;
++	int gpio;
+ 
+ 	if (!devnode)
+ 		return NULL;
+@@ -1835,11 +1838,18 @@
+ 		goto err_max1187x_get_platdata_dt;
+ 	}
+ 
+-	/* Parse gpio_tirq */
+-	pdata->gpio_tirq = of_get_named_gpio(devnode, "tirq-gpio", 0);
+-
+-	pdata->gpio_reset = of_get_named_gpio(devnode, "reset-gpio", 1);
+-	
++	/* Keep errors signed until we have checked for deferred providers. */
++	gpio = of_get_named_gpio(devnode, "tirq-gpio", 0);
++	if (gpio < 0)
++		return ERR_PTR(gpio);
++	pdata->gpio_tirq = gpio;
++
++	/* One GPIO specifier. On Togari this is an active-low power gate. */
++	gpio = of_get_named_gpio(devnode, "reset-gpio", 0);
++	if (gpio < 0 && gpio != -ENOENT)
++		return ERR_PTR(gpio);
++	pdata->gpio_reset = gpio < 0 ? 0 : gpio;
++
+ 	/* Parse reset_l2h (Low to Hi) */
+ 	if (of_property_read_u32(devnode, "reset_l2h", &pdata->reset_l2h))
+ 		dev_info(dev, "unused reset_l2h should be set to zero\n");
+@@ -1870,12 +1880,8 @@
+ 		goto err_max1187x_get_platdata_dt;
+ 	}
+ 
+-	/* Parse touch_vdd_supply_name */
+-	if (of_property_read_string(devnode, "fw_name",
+-				(const char **)&pdata->fw_name)) {
+-		dev_err(dev, "Failed to get property: fw_name\n");
+-		goto err_max1187x_get_platdata_dt;
+-	}
++	/* No firmware filename means use the resident controller firmware. */
++	of_property_read_string(devnode, "fw_name", (const char **)&pdata->fw_name);
+ 
+ 	/* Parse i2c_words */
+ 	if (of_property_read_u32(devnode, "i2c_words", &pdata->i2c_words)) {
+@@ -2160,6 +2166,11 @@
+ 	/* If pdata is missing, try to get pdata from device tree (dts) */
+ 	if (!pdata)
+ 		pdata = max1187x_get_platdata_dt(dev);
++
++	if (IS_ERR(pdata)) {
++		ret = dev_err_probe(dev, PTR_ERR(pdata), "GPIO lookup failed\n");
++		goto err_device_init_pdata;
++	}
+ 
+ 	/* Validate if pdata values are okay */
+ 	ret = validate_pdata(dev, pdata);
+@@ -3054,7 +3065,7 @@
+ };
+ 
+ #ifndef MODULE
+-void max1187x_init_async(void *unused, async_cookie_t cookie)
++static void max1187x_init_async(void *unused, async_cookie_t cookie)
+ {
+ 	int rc;
+ 
+diff --git a/drivers/gpu/drm/panel/panel-sony-togari.c b/drivers/gpu/drm/panel/panel-sony-togari.c
+new file mode 100644
+--- /dev/null
++++ b/drivers/gpu/drm/panel/panel-sony-togari.c
+@@ -0,0 +1,217 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Xperia Z Ultra C6806, Sony default Novatek 1080p video profile. */
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <drm/drm_connector.h>
++#include <drm/drm_mipi_dsi.h>
++#include <drm/drm_modes.h>
++#include <drm/drm_panel.h>
++
++/* Select a startup sequence before a complete DRM blank and unblank. */
++static unsigned int togari_sequence;
++module_param(togari_sequence, uint, 0600);
++
++struct togari {
++	struct drm_panel panel;
++	struct mipi_dsi_device *dsi;
++	struct gpio_desc *reset;
++	struct gpio_desc *enable;
++};
++
++struct togari_cmd {
++	u8 len;
++	u8 delay_ms;
++	u8 payload[2];
++};
++#include "togari-commands.h"
++
++static int togari_send(struct togari *t, const struct togari_cmd *seq,
++		       size_t count, const char *stage)
++{
++	size_t i;
++	ssize_t ret;
++
++	for (i = 0; i < count; ++i) {
++		ret = mipi_dsi_dcs_write_buffer(t->dsi, seq[i].payload, seq[i].len);
++		if (ret < 0) {
++			dev_err(&t->dsi->dev, "%s packet %zu (0x%02x) failed: %zd\n",
++				stage, i, seq[i].payload[0], ret);
++			return ret;
++		}
++		if (seq[i].delay_ms)
++			msleep(seq[i].delay_ms);
++	}
++	return 0;
++}
++
++#define TOGARI_SEND(t, seq) togari_send(t, seq, ARRAY_SIZE(seq), #seq)
++
++static void togari_power_down(struct togari *t)
++{
++	msleep(10);
++	gpiod_set_value_cansleep(t->enable, 0);
++	msleep(10);
++	gpiod_set_value_cansleep(t->reset, 1);
++	msleep(10);
++}
++
++static int togari_prepare(struct drm_panel *panel)
++{
++	struct togari *t = container_of(panel, struct togari, panel);
++	int ret;
++
++	/* The MSM8974 DSI host owns LVS3, L12 and L2. Reset is active low. */
++	msleep(200);
++	gpiod_set_value_cansleep(t->enable, 1);
++	msleep(10);
++	gpiod_set_value_cansleep(t->reset, 0);
++	msleep(10);
++	gpiod_set_value_cansleep(t->reset, 1);
++	msleep(10);
++	gpiod_set_value_cansleep(t->reset, 0);
++	msleep(25);
++
++	t->dsi->mode_flags |= MIPI_DSI_MODE_LPM;
++	if (togari_sequence == 1) {
++		ret = mipi_dsi_dcs_exit_sleep_mode(t->dsi);
++	} else {
++		ret = togari_sequence == 2 ? 0 : TOGARI_SEND(t, early);
++		if (!ret)
++			ret = TOGARI_SEND(t, init_seq);
++	}
++	if (ret)
++		togari_power_down(t);
++	else
++		dev_info(&t->dsi->dev, "Novatek initialization sent\n");
++	return ret;
++}
++
++static int togari_enable(struct drm_panel *panel)
++{
++	struct togari *t = container_of(panel, struct togari, panel);
++	int ret;
++	u8 status = 0;
++
++	/* The C6806 stayed at 0x98 with HS Display On. LP reached 0x9c. */
++	msleep(140);
++	ret = TOGARI_SEND(t, on);
++	if (ret)
++		return ret;
++	ret = mipi_dsi_dcs_get_power_mode(t->dsi, &status);
++	if (ret || !(status & BIT(2))) {
++		msleep(60);
++		ret = TOGARI_SEND(t, on);
++		if (ret)
++			return ret;
++		ret = mipi_dsi_dcs_get_power_mode(t->dsi, &status);
++	}
++	dev_info(&t->dsi->dev, "Display On status %#x, read rc %d\n", status, ret);
++	return 0;
++}
++
++static int togari_disable(struct drm_panel *panel)
++{
++	struct togari *t = container_of(panel, struct togari, panel);
++
++	return TOGARI_SEND(t, off);
++}
++
++static int togari_unprepare(struct drm_panel *panel)
++{
++	togari_power_down(container_of(panel, struct togari, panel));
++	return 0;
++}
++
++static const struct drm_display_mode togari_mode = {
++	.clock = 149924,
++	.hdisplay = 1080, .hsync_start = 1216, .hsync_end = 1236, .htotal = 1292,
++	.vdisplay = 1920, .vsync_start = 1926, .vsync_end = 1928, .vtotal = 1934,
++	.width_mm = 80, .height_mm = 143,
++	.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
++};
++
++static int togari_get_modes(struct drm_panel *panel, struct drm_connector *conn)
++{
++	struct drm_display_mode *mode = drm_mode_duplicate(conn->dev, &togari_mode);
++
++	if (!mode)
++		return -ENOMEM;
++	drm_mode_set_name(mode);
++	drm_mode_probed_add(conn, mode);
++	conn->display_info.width_mm = mode->width_mm;
++	conn->display_info.height_mm = mode->height_mm;
++	return 1;
++}
++
++static const struct drm_panel_funcs togari_funcs = {
++	.prepare = togari_prepare,
++	.enable = togari_enable,
++	.disable = togari_disable,
++	.unprepare = togari_unprepare,
++	.get_modes = togari_get_modes,
++};
++
++static int togari_probe(struct mipi_dsi_device *dsi)
++{
++	struct device *dev = &dsi->dev;
++	struct togari *t;
++	int ret;
++
++	t = devm_kzalloc(dev, sizeof(*t), GFP_KERNEL);
++	if (!t)
++		return -ENOMEM;
++	t->dsi = dsi;
++	dsi->lanes = 4;
++	dsi->format = MIPI_DSI_FMT_RGB888;
++	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_HSE |
++			  MIPI_DSI_CLOCK_NON_CONTINUOUS | MIPI_DSI_MODE_LPM;
++	mipi_dsi_set_drvdata(dsi, t);
++	drm_panel_init(&t->panel, dev, &togari_funcs, DRM_MODE_CONNECTOR_DSI);
++	t->panel.prepare_prev_first = true;
++	ret = drm_panel_of_backlight(&t->panel);
++	if (ret)
++		return dev_err_probe(dev, ret, "WLED unavailable\n");
++	t->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(t->reset))
++		return dev_err_probe(dev, PTR_ERR(t->reset), "LCD reset unavailable\n");
++	t->enable = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
++	if (IS_ERR(t->enable))
++		return dev_err_probe(dev, PTR_ERR(t->enable), "LCD enable unavailable\n");
++
++	drm_panel_add(&t->panel);
++	ret = mipi_dsi_attach(dsi);
++	if (ret) {
++		drm_panel_remove(&t->panel);
++		return dev_err_probe(dev, ret, "DSI attach failed\n");
++	}
++	dev_info(dev, "Togari panel attached\n");
++	return 0;
++}
++
++static void togari_remove(struct mipi_dsi_device *dsi)
++{
++	struct togari *t = mipi_dsi_get_drvdata(dsi);
++
++	mipi_dsi_detach(dsi);
++	drm_panel_remove(&t->panel);
++}
++
++static const struct of_device_id togari_of_match[] = {
++	{ .compatible = "sony,togari-novatek" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, togari_of_match);
++
++static struct mipi_dsi_driver togari_driver = {
++	.probe = togari_probe,
++	.remove = togari_remove,
++	.driver = {
++		.name = "panel-sony-togari",
++		.of_match_table = togari_of_match,
++	},
++};
++module_mipi_dsi_driver(togari_driver);
++MODULE_DESCRIPTION("Sony Xperia Z Ultra Novatek video panel");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -108,3 +108,4 @@
+ obj-$(CONFIG_DRM_PANEL_WIDECHIPS_WS2401) += panel-widechips-ws2401.o
+ obj-$(CONFIG_DRM_PANEL_XINPENG_XPP055C272) += panel-xinpeng-xpp055c272.o
+ obj-y += msm8974-generated/
++obj-$(CONFIG_DRM_MSM_DSI) += panel-sony-togari.o
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
+@@ -4,6 +4,8 @@
+  */
+ 
+ #include <linux/clk.h>
++#include <linux/of.h>
++#include <linux/moduleparam.h>
+ #include <linux/clk-provider.h>
+ 
+ #include "dsi_phy.h"
+@@ -794,12 +796,19 @@
+ 		dsi_28nm_phy_regulator_enable_dcdc(phy);
+ }
+ 
++/* Temporary C6806 comparisons. Bit 0 selects Sony timings, bit 1 lane drive. */
++static unsigned int togari_phy = 3;
++module_param(togari_phy, uint, 0600);
++
+ static int dsi_28nm_phy_enable(struct msm_dsi_phy *phy,
+ 				struct msm_dsi_phy_clk_request *clk_req)
+ {
+ 	struct msm_dsi_dphy_timing *timing = &phy->timing;
+ 	int i;
+ 	void __iomem *base = phy->base;
++	unsigned int profile = (!phy->id && of_machine_is_compatible("sony,xperia-togari"))
++				? READ_ONCE(togari_phy) : 0;
++	bool sony_lanes = profile & 2;
+ 	u32 val;
+ 
+ 	DBG("");
+@@ -815,6 +824,23 @@
+ 
+ 	dsi_28nm_phy_regulator_ctrl(phy, true);
+ 
++	if (profile & 1) {
++		/* Sony default Novatek, 1080x1920 at 60 Hz, 899.5 Mb/s per lane. */
++		timing->clk_zero = 0xda;
++		timing->clk_trail = 0x46;
++		timing->clk_prepare = 0x39;
++		timing->hs_exit = 0x5f;
++		timing->hs_zero = 0x56;
++		timing->hs_prepare = 0x3c;
++		timing->hs_trail = 0x48;
++		timing->hs_rqst = 0x5d;
++		timing->ta_go = 3;
++		timing->ta_sure = 0;
++		timing->ta_get = 4;
++		timing->shared_timings.clk_pre = 0x37;
++		timing->shared_timings.clk_post = 0x1e;
++		timing->shared_timings.clk_pre_inc_by_2 = false;
++	}
+ 	dsi_28nm_dphy_set_timing(phy, timing);
+ 
+ 	writel(0x00, base + REG_DSI_28nm_PHY_CTRL_1);
+@@ -824,20 +850,24 @@
+ 
+ 	for (i = 0; i < 4; i++) {
+ 		writel(0, base + REG_DSI_28nm_PHY_LN_CFG_0(i));
+-		writel(0, base + REG_DSI_28nm_PHY_LN_CFG_1(i));
+-		writel(0, base + REG_DSI_28nm_PHY_LN_CFG_2(i));
++		writel(sony_lanes ? 2 : 0, base + REG_DSI_28nm_PHY_LN_CFG_1(i));
++		writel(sony_lanes ? 0xef : 0, base + REG_DSI_28nm_PHY_LN_CFG_2(i));
+ 		writel(0, base + REG_DSI_28nm_PHY_LN_CFG_3(i));
+ 		writel(0, base + REG_DSI_28nm_PHY_LN_CFG_4(i));
+ 		writel(0, base + REG_DSI_28nm_PHY_LN_TEST_DATAPATH(i));
+ 		writel(0, base + REG_DSI_28nm_PHY_LN_DEBUG_SEL(i));
+ 		writel(0x1, base + REG_DSI_28nm_PHY_LN_TEST_STR_0(i));
+-		writel(0x97, base + REG_DSI_28nm_PHY_LN_TEST_STR_1(i));
+-	}
+-
++		writel(sony_lanes ? 0xff : 0x97, base + REG_DSI_28nm_PHY_LN_TEST_STR_1(i));
++	}
++
++	if (sony_lanes)
++		writel(0x45, base + REG_DSI_28nm_PHY_LNCK_CFG_2);
++	else if (!phy->id && of_machine_is_compatible("sony,xperia-togari"))
++		writel(0, base + REG_DSI_28nm_PHY_LNCK_CFG_2);
+ 	writel(0, base + REG_DSI_28nm_PHY_LNCK_CFG_4);
+-	writel(0xc0, base + REG_DSI_28nm_PHY_LNCK_CFG_1);
++	writel(sony_lanes ? 2 : 0xc0, base + REG_DSI_28nm_PHY_LNCK_CFG_1);
+ 	writel(0x1, base + REG_DSI_28nm_PHY_LNCK_TEST_STR0);
+-	writel(0xbb, base + REG_DSI_28nm_PHY_LNCK_TEST_STR1);
++	writel(sony_lanes ? 0x97 : 0xbb, base + REG_DSI_28nm_PHY_LNCK_TEST_STR1);
+ 
+ 	writel(0x5f, base + REG_DSI_28nm_PHY_CTRL_0);
+ 
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -725,6 +725,9 @@
+ 		 msm_host->cfg_hnd->minor >= MSM_DSI_6G_VER_MINOR_V2_5_0);
+ }
+ 
++static bool togari_force_hs;
++module_param(togari_force_hs, bool, 0600);
++
+ static void dsi_ctrl_enable(struct msm_dsi_host *msm_host,
+ 			struct msm_dsi_phy_shared_timings *phy_shared_timings, struct msm_dsi_phy *phy)
+ {
+@@ -828,7 +831,8 @@
+ 	dsi_write(msm_host, REG_DSI_LANE_SWAP_CTRL,
+ 		  DSI_LANE_SWAP_CTRL_DLN_SWAP_SEL(msm_host->dlane_swap));
+ 
+-	if (!(flags & MIPI_DSI_CLOCK_NON_CONTINUOUS)) {
++	if (!(flags & MIPI_DSI_CLOCK_NON_CONTINUOUS) ||
++	    (of_machine_is_compatible("sony,xperia-togari") && togari_force_hs)) {
+ 		lane_ctrl = dsi_read(msm_host, REG_DSI_LANE_CTRL);
+ 
+ 		if (msm_dsi_phy_set_continuous_clock(phy, true))
+diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backlight/qcom-wled.c
+--- a/drivers/video/backlight/qcom-wled.c
++++ b/drivers/video/backlight/qcom-wled.c
+@@ -59,7 +59,7 @@
+ #define  WLED3_SINK_REG_CURR_SINK_SHFT			5
+ 
+ /* WLED3 specific per-'string' registers below */
+-#define WLED3_SINK_REG_BRIGHT(n)			(0x40 + n)
++#define WLED3_SINK_REG_BRIGHT(n)			(0x40 + 2 * (n))
+ 
+ #define WLED3_SINK_REG_STR_MOD_EN(n)			(0x60 + (n * 0x10))
+ #define  WLED3_SINK_REG_STR_MOD_MASK			BIT(7)

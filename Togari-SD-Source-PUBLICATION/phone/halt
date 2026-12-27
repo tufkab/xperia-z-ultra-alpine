@@ -1,0 +1,19 @@
+#!/bin/sh
+# Only signal processes still rooted inside our desktop chroot.
+[ "$(uname -r)" = 6.13.2-togari3 ] && [ -r /stage/layout ] || exit 1
+sync
+if [ -s /run/root-dir ]; then
+ read root </run/root-dir
+ [ "$root" = /run/store/system ] || exit 1
+ for sig in TERM KILL; do
+  for p in /proc/[0-9]*; do
+   [ "$(readlink "$p/root")" = "$root" ] || continue
+   kill -"$sig" "${p##*/}" 2>/dev/null
+  done
+  sleep 1
+ done
+ for d in packages dev/pts dev/shm dev sys proc tmp run; do umount "$root/$d" 2>/dev/null; done
+fi
+sync
+umount /run/store 2>/dev/null || mount -o remount,ro /run/store 2>/dev/null
+sync

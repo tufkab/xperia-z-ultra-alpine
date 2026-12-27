@@ -1,0 +1,131 @@
+#!/bin/sh
+set -eu
+. /stage/layout
+[ "$(uname -r)" = 6.13.2-togari3 ]
+[ "$(cat /sys/firmware/devicetree/base/model | tr -d '\000')" = 'Sony Xperia Z Ultra' ]
+for i in $(seq 1 50); do
+ [ -c /dev/fb0 ] && [ -b /dev/mmcblk1p1 ] && [ -b /dev/mmcblk0 ] && break
+ sleep 1
+done
+[ "$(cat /sys/block/mmcblk0/device/type)" = MMC ]
+[ "$(cat /sys/block/mmcblk1/device/type)" = SD ]
+for b in /dev/mmcblk0 /dev/mmcblk0p* /dev/mmcblk1p1; do
+ [ -b "$b" ] || continue
+ blockdev --setro "$b"
+ [ "$(blockdev --getro "$b")" = 1 ]
+done
+[ "$(cat /sys/class/block/mmcblk1p1/start)" = 2048 ]
+[ "$(blockdev --getsz /dev/mmcblk1p1)" = 262144 ]
+dd if=/dev/mmcblk1 bs=512 count=1 | cmp - /stage/mbr
+if [ "$MODE" = ram ]; then
+ blockdev --setro /dev/mmcblk1
+ [ "$(blockdev --getro /dev/mmcblk1)" = 1 ]
+else
+ [ "$MODE" = persist ]
+ [ "$(cat /sys/class/block/mmcblk1p2/start)" = 264192 ]
+ [ "$(blockdev --getsz /dev/mmcblk1p2)" = 2097152 ]
+ dd if=/dev/mmcblk1p2 bs=1 skip=1128 count=32 | cmp - /stage/ext-id
+fi
+cd /run
+dd if=/dev/mmcblk1p1 of=payload.tar bs=1048576 count="$MIB"
+echo "$DIGEST  payload.tar" | sha256sum -c -
+mkdir packages
+tar xf payload.tar
+rm payload.tar
+store=/run/store
+mkdir "$store"
+if [ "$MODE" = persist ]; then
+ mount -t ext4 -o ro,noload,nosuid,nodev,noexec /dev/mmcblk1p2 "$store"
+ [ -f "$store/.togari" ] && [ ! -L "$store/.togari" ] || exit 1
+ cmp /stage/marker "$store/.togari"
+ umount "$store"
+ mount -t ext4 -o rw,nosuid,nodev,noatime /dev/mmcblk1p2 "$store"
+ cmp /stage/marker "$store/.togari"
+fi
+root=$store/system
+[ ! -L "$root" ]
+if [ ! -d "$root" ]; then
+ # Refuse an interrupted or unrelated installation. Never format or repair.
+ [ ! -e "$root" ]
+ mkdir "$store/installing"
+ tar xzf /run/base.tar.gz -C "$store/installing"
+ mv "$store/installing" "$root"
+ fresh=1
+else
+ cmp /stage/marker "$root/etc/togari-release"
+ fresh=0
+fi
+echo "$root" >/run/root-dir
+cd "$root"
+mkdir -p run tmp dev proc sys packages
+mount -t tmpfs -o mode=755,size=32m,nosuid,nodev tmpfs run
+mount -t tmpfs -o mode=1777,size=96m,nosuid,nodev tmpfs tmp
+mount -t tmpfs -o mode=755,size=8m,nosuid tmpfs dev
+mkdir dev/graphics dev/shm dev/pts
+node(){ mknod "dev/$1" c "$2" "$3"; chmod "$4" "dev/$1"; }
+node null 1 3 666; node zero 1 5 666; node full 1 7 666
+node random 1 8 666; node urandom 1 9 666; node tty 5 0 666; node ptmx 5 2 666
+read n </sys/class/graphics/fb0/dev
+node graphics/fb0 "${n%:*}" "${n#*:}" 600
+for ev in /sys/class/input/event*; do
+ [ -r "$ev/device/name" ] || continue
+ read name <"$ev/device/name"
+ [ "$name" = max1187x_touchscreen_0 ] || continue
+ read n <"$ev/dev"
+ node touch "${n%:*}" "${n#*:}" 600
+ break
+done
+test -c dev/touch
+ln -s /proc/self/fd dev/fd
+for i in 0 1 2; do case "$i" in 0) name=stdin;; 1) name=stdout;; 2) name=stderr;; esac; ln -s /proc/self/fd/$i dev/$name; done
+mount -t tmpfs -o size=48m,mode=1777,nosuid,nodev tmpfs dev/shm
+mount -t devpts -o gid=5,mode=0620 devpts dev/pts
+mount -t proc -o nosuid,nodev,noexec proc proc
+mount -t sysfs -o ro,nosuid,nodev,noexec sysfs sys
+if [ "$fresh" = 1 ]; then
+ mount -o bind /run/packages packages
+ chroot . /bin/sh -ec '
+  apk --no-network --repositories-file /dev/null --no-progress add --force-non-repository /packages/*.apk
+  adduser -D -u 1000 -s /bin/ash owner
+  for user in owner root; do
+    if ! grep -Eq "^${user}:[!*]" /etc/shadow; then passwd -l "$user"; fi
+    grep -Eq "^${user}:[!*]" /etc/shadow
+  done
+  test "$(id -g owner)" = 1000
+  dbus-uuidgen --ensure
+  echo togari >/etc/hostname
+  mkdir -p /usr/local/bin /usr/share/applications
+  test -x /usr/bin/Xvnc && test -x /usr/bin/xfce4-session
+ '
+ umount packages
+ cp /stage/launch usr/local/bin/launch
+ cp /stage/receiver usr/local/bin/togari-remote
+ cp /stage/remote.desktop usr/share/applications/togari-remote.desktop
+ cp /stage/lcd usr/local/bin/togari-display
+ chmod 755 usr/local/bin/*
+ sync
+ cp /stage/marker etc/togari-release
+ sync
+fi
+# Check the installed identity and lock state again at every start.
+awk -F: '$1=="owner" {u++; if ($3!=1000 || $4!=1000 || $6!="/home/owner") exit 1}
+$3==0 {r++; if ($1!="root") exit 1} END {if(u!=1 || r!=1) exit 1}' etc/passwd
+awk -F: '$1=="root"{r++} $1=="owner"{u++} $2!~/^[!*]/ {exit 1}
+END {if(u!=1 || r!=1) exit 1}' etc/shadow
+sh /stage/usb "$root" || echo 'Remote USB unavailable'
+mkdir -p run/user/1000 tmp/.X11-unix tmp/.ICE-unix
+chmod 1777 tmp/.X11-unix tmp/.ICE-unix
+chmod 700 run/user/1000
+chown 1000:1000 run/user/1000
+chroot . /bin/su -s /bin/ash owner -c /usr/local/bin/launch &
+session=$!
+for i in $(seq 1 45); do
+ [ -S run/user/1000/desktop ] && break
+ sleep 1
+done
+[ -S run/user/1000/desktop ]
+chroot . /usr/local/bin/togari-display /run/user/1000/desktop 7>/sys/class/backlight/backlight/brightness &
+lcd=$!
+while kill -0 "$session" && kill -0 "$lcd"; do sleep 2; done
+cd /
+sync

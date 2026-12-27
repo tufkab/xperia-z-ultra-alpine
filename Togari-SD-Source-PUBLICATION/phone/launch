@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+export DISPLAY=:1 HOME=/home/owner USER=owner LOGNAME=owner
+export XDG_RUNTIME_DIR=/run/user/1000 XAUTHORITY=/run/user/1000/Xauthority
+export XDG_CURRENT_DESKTOP=XFCE XDG_SESSION_TYPE=x11 XDG_CONFIG_DIRS=/etc/xdg
+export LANG=C.UTF-8 PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+cd "$HOME"
+umask 077
+mkdir -p .config .cache .local/share Desktop Documents Downloads Pictures
+touch "$XAUTHORITY"
+xauth add :1 . "$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+Xvnc :1 -geometry 1280x800 -depth 24 -dpi 140 -auth "$XAUTHORITY" -desktop 'Togari SD' -nolisten tcp -rfbport -1 -rfbunixpath "$XDG_RUNTIME_DIR/desktop" -rfbunixmode 384 -SecurityTypes None -localhost -UseIPv4=0 -UseIPv6=0 -AlwaysShared -AcceptCutText=0 -SendCutText=0 -NeverShared=0 -MaxDisconnectionTime=0 -pn -noreset &
+for i in $(seq 1 60); do if xdpyinfo >/dev/null 2>&1; then break; fi; sleep .25; done
+xdpyinfo >/dev/null
+exec dbus-run-session -- xfce4-session

@@ -1,0 +1,191 @@
+APK	architecture	license_metadata	APK_SHA256	origin	aports_commit
+community/adwaita-fonts-48.2-r0.apk	armv7	GPL-3.0-or-later	c8f1f84bcf1f9a24459c66854c11576cfa4f42ec8e52fa97f233012cf079026a	adwaita-fonts	bf6ea79f41c977102e572d706c3cea67e47e35ff
+community/adwaita-fonts-mono-48.2-r0.apk	armv7	GPL-3.0-or-later	fd6828d5a151f77cd5017054476af00bcc029b88194b565f902b356c72a8dbff	adwaita-fonts	bf6ea79f41c977102e572d706c3cea67e47e35ff
+community/adwaita-fonts-sans-48.2-r0.apk	armv7	GPL-3.0-or-later	2f658e9d9ed9ce6638d054d601b473341a3abe5c330c21b420d4f9042a0bdefa	adwaita-fonts	bf6ea79f41c977102e572d706c3cea67e47e35ff
+community/adwaita-icon-theme-48.1-r0.apk	armv7	LGPL-3.0-or-later OR CC-BY-SA-3.0	81a28592faa910170fc2be1b5405c4d652d8b080f48b77a8bc0a5b5b44477b25	adwaita-icon-theme	610296824a187217258fe825ed81286772ffa550
+main/at-spi2-core-libs-2.56.5-r0.apk	armv7	LGPL-2.1-or-later	100de03c0ff00983763a1f382fbd269eab2820f4333347dae4ff28b06dd64b50	at-spi2-core	018d4847479d9e07f2f3c9e3b510204258d1a3cc
+main/avahi-libs-0.8-r21.apk	armv7	LGPL-2.1-or-later	e27eeec7c120ab9ac62f319f7cb380ec6cdfee305eb5abd740b8488ad72d81e1	avahi	05472661376698ae9474d0d23f337c9ca56822fc
+main/brotli-libs-1.1.1-r0.apk	armv7	MIT	4c34ab61c4b688e4750ebabfb706cb3ab4b134b1602404b70ae5d2195cb9ccfc	brotli	0b8db0af6fbe8b8bc7e50e5f64b2f88bc0d6aa16
+main/busybox-1.37.0-r24.apk	armv7	GPL-2.0-only	7d05d00c51f8070cbe4359687989dd5b0ec69a2f125d664de7ccd5eac79c4284	busybox	e5808491252be4fa64843c0390813fd8d33edb40
+main/busybox-binsh-1.37.0-r24.apk	armv7	GPL-2.0-only	d4df5ca6049b8edb59259b887440409cf44eb1b66d496167af7557b6d555c66b	busybox	e5808491252be4fa64843c0390813fd8d33edb40
+main/cairo-1.18.4-r0.apk	armv7	LGPL-2.1-or-later OR MPL-1.1	c75a6d64b59f27c7f7e425b2705a30a871d363e3ba3236b7b7ecab15b93ff78a	cairo	7fe77742880d49da1db854abd16e78073d538983
+main/cairo-gobject-1.18.4-r0.apk	armv7	LGPL-2.1-or-later OR MPL-1.1	bc1b474e650a89c69577332da383cfefca46be4e79c1879ebf58926e77b7155c	cairo	7fe77742880d49da1db854abd16e78073d538983
+main/cups-libs-2.4.18-r0.apk	armv7	Apache-2.0	edaaeaca56b72949f55c9d5df226edeafae490f3c304f2deff07d9e33b5cd406	cups	b0a580ba82efc4e045e14a3f604f11d7fc6aa4f4
+main/dbus-1.16.6-r0.apk	armv7	AFL-2.1 OR GPL-2.0-or-later	3a513f7fe6c40ead6af4517fe8f2882f49655f650646a3ffeb69bb90239ab457	dbus	381a25c709d4a3c46ee09af802464c08ec6b17e4
+main/dbus-libs-1.16.6-r0.apk	armv7	AFL-2.1 OR GPL-2.0-or-later	a1eb0483a7193417f8d21c875f629b85470aac3c93d5320fb7c99aae680f993a	dbus	381a25c709d4a3c46ee09af802464c08ec6b17e4
+main/dbus-x11-1.16.6-r0.apk	armv7	AFL-2.1 OR GPL-2.0-or-later	76804c71b0b1169a3ad1361e2ff893783e034ab5da0c5d910c1e96648e62320d	dbus	381a25c709d4a3c46ee09af802464c08ec6b17e4
+community/desktop-file-utils-0.28-r0.apk	armv7	GPL-2.0-or-later	c5d0a90ed9947876a195dbf00590a75612986bee53111a74d247a9ac973b518e	desktop-file-utils	d219babac2540b2418a91177836c9490e1388683
+community/enchant2-libs-2.8.10-r0.apk	armv7	LGPL-2.1-or-later	14f5bc8a4ca1859df2bf50091de6b174d320ee80b62b9c000ae9be6bfcf97740	enchant2	00a750613d2aa4faaaf2a5cfa87fb8b4c1265e13
+main/encodings-1.0.7-r1.apk	armv7	Public Domain	c55c0a95b644aa11d60e58c3c8c7e8c979cb47cb5ff19f6111d5383ef61c52af	encodings	b24a4cdf2a2e4b41de4d78979aa9aae0d1383ebc
+main/eudev-libs-3.2.14-r5.apk	armv7	GPL-2.0-or-later	770a2d0ded7e6bcb80ab62198965a278514e32f76debe002aa8f664090ca11fe	eudev	8bac74716d06c84627ab02d101fd9d2bafd0a34c
+community/exo-libs-4.20.0-r0.apk	armv7	GPL-2.0-or-later AND LGPL-2.1-or-later	9340633000778175f6bcaf7cf88ffc23ae694b639e416a2d07938108b7a7868a	exo	31e7aacc5ace446f28a537ed062e7cff27547587
+main/font-alias-1.0.5-r0.apk	armv7	custom	07a7e7cf8771e7410fd099f98f352f35bb08841da06129001f80b4412d5b3e64	font-alias	ae9232982eb677d120e663a4ead0cabc81b244d8
+main/font-cursor-misc-1.0.4-r1.apk	armv7	Public Domain	6f9af3fd33ae7cef94387d82208dcfe47dd13d61e8352d31c2347bdbad071914	font-cursor-misc	b24a4cdf2a2e4b41de4d78979aa9aae0d1383ebc
+main/font-dejavu-2.37-r6.apk	armv7	Bitstream-Vera	8767f9e51c0e92b686ce87e14c4356ac397aa6ee26ad0fab4a14df483783b74a	font-dejavu	59420f440b2e664f7be1a6e135a3175aab56cd51
+main/font-misc-misc-1.1.3-r1.apk	armv7	Public Domain	4aea1bf16365e53417c7c342af55985d14bdb68f12bc40ed800df92786433588	font-misc-misc	b24a4cdf2a2e4b41de4d78979aa9aae0d1383ebc
+main/fontconfig-2.15.0-r3.apk	armv7	MIT	990be1ecb6fe099b028f5efb0fe1a62fbac3a523eb5df9524da78db33b9ea1a8	fontconfig	51e91d4ddc3af0a24206dad5e43d71a6863f90ba
+main/freetype-2.13.3-r0.apk	armv7	FTL OR GPL-2.0-or-later	4c1f08e060118ef65bf9ffa9b2057f4c8f54ddde5ad7049c912d3ab1389513dd	freetype	2d656868790548d7f0d43f6caf59c2b2e43eb251
+main/fribidi-1.0.16-r1.apk	armv7	LGPL-2.1-or-later	c768120779cc77b838ab4cb38c0e11211d9c52f8fffab7cf03508e201139f51c	fribidi	be0833caee3020f089f02c5d7223e971a9a11ffb
+community/garcon-4.20.0-r0.apk	armv7	GPL-2.0-or-later	0a3277f27bf709a3031e52af06ca734c3a17ba8de6ba31625817e401b7c16b39	garcon	55613be702fe8b3fac184c25616873bd6914c44e
+main/gdk-pixbuf-2.42.12-r1.apk	armv7	LGPL-2.1-or-later	f8a75168e633518cdffd3fabe90fff45c3442197573502630885dfdec45a5fc9	gdk-pixbuf	398a5aee3025ec8a4d0d761e448dc86ac777fa09
+main/glib-2.84.4-r0.apk	armv7	LGPL-2.1-or-later	d1c35121e98b78b11990155402da65ff93515b7e662dd3fdb3eae2c8033a6fd2	glib	9a0d606dfb2af556b9b96a9e8bb511b2bd0ddbed
+main/gmp-6.3.0-r3.apk	armv7	LGPL-3.0-or-later OR GPL-2.0-or-later	7c8b965e5c0983ffc090aea2945608827517457c2cdaaa08e8baebe9d5666c07	gmp	187e3f7791d3390e18bc06969a5f34c385fd883e
+main/gnutls-3.8.14-r0.apk	armv7	LGPL-2.1-or-later	65fc2e53f486f27d622f79d0bda72e158d06bda13e31aff746096e0e933d5238	gnutls	1ea7ebc87c2ec9ee143e9fa0690bfbdc6690af16
+main/gobject-introspection-1.84.0-r0.apk	armv7	LGPL-2.0-or-later AND GPL-2.0-or-later AND MIT	2a7a4ee3d5d77dfa8c6d88a0b625476bedaa2f24d2425199e5af7793fbf76a07	gobject-introspection	b24c96508fe69b0260be1ceeac501436c4789a7e
+main/graphite2-1.3.14-r6.apk	armv7	LGPL-2.1-or-later OR MPL-1.1	1299717798439092b9caed0a8f7309e4f98e16f08a16c83fc5377d20814a0f58	graphite2	33283848034c9885d984c8e8697c645c57324938
+community/gspell-1.14.0-r1.apk	armv7	LGPL-2.1-or-later	0d73db645edadd089feb46a0c6113bbec8ea5741f49b6a9f350de2103f4274f1	gspell	ba5442d4932d09139948f4e9d8d106c75c501cc7
+main/gtk+3.0-3.24.50-r0.apk	armv7	LGPL-2.1-or-later	6906bb388c7dff54a19f4ed96d0d110473f1e00b21fe1a5226b7c0a21214dd48	gtk+3.0	39697851d8c158410602c93773d416258896281c
+community/gtk-layer-shell-0.9.2-r0.apk	armv7	LGPL-3.0-or-later AND MIT	b68c4644ee9965dc2f4df31a60eb423032c7e2a57b4e575ee52c70d16340c9e8	gtk-layer-shell	7ae3c9a78e2484f2fd6f34a3b1bf608d54bd4c0e
+main/gtk-update-icon-cache-3.24.50-r0.apk	armv7	LGPL-2.1-or-later	91904174ab3b4a5f92e6b9e7f590265042d89e77e6de07a7d5b11909b30d0ed0	gtk+3.0	39697851d8c158410602c93773d416258896281c
+community/gtksourceview-3.24.11-r3.apk	armv7	LGPL-2.1-or-later	e0952bb23a2f85d5a7b7cfa94c9f4778186bae4878189d2ba57ed9ffb0e73aa9	gtksourceview	d666cd86665816b44245bd92b2b38bbe9afabb21
+main/harfbuzz-11.2.1-r0.apk	armv7	MIT	e8b6ca9c80d6f00c1fbaaf85d7f03ea1d4ea299af838e51be99d6970c5edefc0	harfbuzz	c9247a23f6a64eefde9d75b2e6a7c7c7454d8c83
+main/hicolor-icon-theme-0.18-r0.apk	armv7	GPL-2.0-or-later	8fdaa7f15a5b482d6f965dd53fae361d430ec7be603377dd0018c6254b159b12	hicolor-icon-theme	0d5b763d2fa803e7d71b4d2272a138842e4966fa
+main/htop-3.4.1-r1.apk	armv7	GPL-2.0-or-later	e9e37a70120b97697230ab180c02af8e6ff6245efe4ffa0fc63492aa50c278eb	htop	4630b863f64a9df494deff8136a571d388584df1
+main/hwdata-pci-0.395-r0.apk	armv7	GPL-2.0-or-later OR XFree86-1.1	41ee220463bce9cb9ed51a4d2323e2df4b5cb6a9de03db728dea93b90c7f294a	hwdata	384053bb3c4e39ea7b97de07cabfdf6b72cd26ae
+community/iceauth-1.0.10-r0.apk	armv7	MIT	b82c505dff6313f311977ab18d4ad3c7a789281f563f2b617f508e7257db1d58	iceauth	6d869c4a12e490ae5a5ea119f32c5f89493cfa78
+main/icu-data-en-76.1-r1.apk	armv7	ICU	3a10590bb79562119fc2201b908497d8df09c328270c6e86082b006fea60a203	icu	e62b56b09ba0bed460d61072fffd977992d936bc
+main/icu-libs-76.1-r1.apk	armv7	ICU	8d42a51f1ec18caf5530df78e806da71d97d6fee494e7d681a62c5031a6f9bb6	icu	e62b56b09ba0bed460d61072fffd977992d936bc
+main/iso-codes-4.17.0-r0.apk	armv7	LGPL-2.1-or-later	ba312d774daf96ab39a9effd08cb0f0668b4fed4996425da72637265f6c0c93e	iso-codes	5220d3d1c4b9fec96d6b196c5540f35a5f7903c5
+community/json-glib-1.10.8-r0.apk	armv7	LGPL-2.1-or-later	d55f0981d04b582a1c2831b484c37d34eb5b6348da9404a0946e90a5117bab76	json-glib	e210c2310b6f21f5bd90c5a9f2d2d794c6570ad3
+main/libatk-1.0-2.56.5-r0.apk	armv7	LGPL-2.1-or-later	816b9c4488819468a477501134b40ac48ec32f4d06d874d588adf100b8d75a19	at-spi2-core	018d4847479d9e07f2f3c9e3b510204258d1a3cc
+main/libatk-bridge-2.0-2.56.5-r0.apk	armv7	LGPL-2.1-or-later	47b9f2571e4145e7e1f1e1adeb7e1c2247b050912959984de9a7a64fa4c6a61c	at-spi2-core	018d4847479d9e07f2f3c9e3b510204258d1a3cc
+main/libblkid-2.41.6-r1.apk	armv7	LGPL-2.1-or-later	9d7d09ec13e4a8bb84875b3e580705fc8c5367c753ee0eb90fdeb334d75ac56e	util-linux	b91fb14e28957c6f5a13c02eb9ec136c82ebd50e
+main/libbsd-0.12.2-r0.apk	armv7	BSD-3-Clause	37b8a96a08f492b4b7afc6768b0b785edf2b8c6e312385bf22d91e3605217d02	libbsd	02365e78d654a7beb23fd35d7d69f4a649009ede
+main/libbz2-1.0.8-r6.apk	armv7	bzip2-1.0.6	2127737afe3d631be07612380c30f823728db4f2be359e0c423f85ca7dd9f9ce	bzip2	33283848034c9885d984c8e8697c645c57324938
+main/libcrypto3-3.5.10-r0.apk	armv7	Apache-2.0	c8b87c3fff460c099d3773db21c9876a581716d4ead350b9dd712b6290b6bcc0	openssl	f8fa79965fd31253ef78cd8b81743935fb50ff5a
+main/libdav1d-1.5.1-r0.apk	armv7	BSD-2-Clause	83dffeadf73ff6142702130c80df79498f5c79d9594347ece830f73b0bb2dc00	dav1d	712604bc4a76e2ab8ea0d3ab24a0bca374977675
+community/libdbusmenu-glib-16.04.0-r6.apk	armv7	GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later	d0eaff9ac6ad36ae5d1c6e2c69e5de73c43f0182335f9a81bef5f308d1fe91e7	libdbusmenu-glib	7ed38cb113df28c75332dbc9a1aea1ade3dde937
+community/libdbusmenu-gtk3-16.04.0-r6.apk	armv7	GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later	d5eae762866e8c06c4a3d7ac077fec9b32022b97a49cfe2d714c251e8d72f013	libdbusmenu-glib	7ed38cb113df28c75332dbc9a1aea1ade3dde937
+community/libdisplay-info-0.2.0-r0.apk	armv7	MIT	ee5aa765c9f7e27c408d3a3d51b035e32ca90679fac5b3cbdae6ef1fd41ced83	libdisplay-info	a297fdc30b25c7df9a8c230128fffe958ecbb42e
+main/libdrm-2.4.124-r0.apk	armv7	MIT	49774af3be7aee73b3ef784be58e373ce5ddf1c287b51a6d581f1fa25c9e8c62	libdrm	b8caec52f2b5014431a3ac8e53e37414ec9836e4
+main/libeconf-0.6.3-r0.apk	armv7	MIT	e65e8a9bd8a303dc65a76646a7daf66e4d73d04977c9ff66cbc0a816a5af867a	libeconf	1e0aa723fba50417893fe5f6cf72f76d044b8192
+main/libelf-0.193-r0.apk	armv7	GPL-3.0-or-later AND ( GPL-2.0-or-later OR LGPL-3.0-or-later )	4a58d0872c0ea089f8176ed5ea792712a34c9d9a4c04d257e7695945fbe8e629	elfutils	dc9603691bcc8473911a223cfd0f3e713e6a5e2c
+main/libepoxy-1.5.10-r1.apk	armv7	MIT	f5eaa2968bef0a64c19dca3f3770c6d1b438b12f669cc6b79752b15be7c89c1b	libepoxy	ed8448e144ae84145eb4a8163aa09315910dc938
+community/libexif-0.6.25-r0.apk	armv7	LGPL-2.0-or-later	3c3e633f5cb82e19ebb6d4ee4beb605748d7e9569cbdc7747ba736500d04ee8a	libexif	de8de479d6afadaebd300120df3af802c87bc193
+main/libexpat-2.11.0-r0.apk	armv7	MIT	c2f9ec189cbf7cdcf66939bf1e074af54c37fae1577d303b75c164be8367d4cd	expat	e984628726a69f707a8fa20cfa26f40ac602b5de
+main/libffi-3.8.3-r0.apk	armv7	MIT	a4a36760d501a4272b24232d4ca20026ee5b4645886c1214fce4b0be1d4d14b3	libffi	8f614ad274e9bd2ea687a1b93ff2d5b3c9677111
+main/libfontenc-1.1.10-r0.apk	armv7	MIT	23f7610dc379ea01bc7e0eec8a85e662fcac17cad0cb415a820fa0d963cd41f0	libfontenc	d9e6181698136a165741c3b0b73332959dbf2ac4
+main/libgcc-14.2.0-r6.apk	armv7	GPL-2.0-or-later AND LGPL-2.1-or-later	5d2219a155aa7838c9c741413656711f57598fbc23d56ccf893e0d73ebda233b	gcc	fbf60319be3bbaf6dd32ef55cc6fb7189e05c266
+community/libgtop-2.41.3-r1.apk	armv7	LGPL-2.1-or-later	dde10a9bf8db76c257def7c3b29baab0ca47fc694c7e7c957629aeb51d52a141	libgtop	6313b174fa1e738932aebfc3caea2a24b0a5970e
+community/libgudev-238-r0.apk	armv7	LGPL-2.1-or-later	da5484729fdd5ab6e5bca7407c12feae036735ad6fd7c69a9a75e5ac52d28711	libgudev	12c1f57207b39cb7ea0076afd63bd557e1a06a05
+main/libice-1.1.2-r0.apk	armv7	X11	a720a19ccad7dc06276674b629b2f954230c4e0be43087d41e5654c4142cde3d	libice	d4941e833167c30aa1172e6d8420d084698254ab
+main/libidn2-2.3.7-r0.apk	armv7	GPL-2.0-or-later OR LGPL-3.0-or-later	5308eed886378ef114c656a780eba202b0c68a9855090e2c0155348603b2cc2f	libidn2	1cdcdd0eccbee1f60078417a7aaf83f92f6e6754
+main/libintl-0.24.1-r0.apk	armv7	LGPL-2.1-or-later	8f82b73ed1b89b5e9ecbb6387ead443a914f36c7b1c4d5a9fd643aa3919afe87	gettext	215a26431d1b09c56cb2a9ffe10175feb9518fd8
+main/libjpeg-turbo-3.1.0-r0.apk	armv7	BSD-3-Clause AND IJG AND Zlib	610e7bb3613fd5c01699b10d4eb44ce66a0471791610d8de6139ab46a5f8c3f0	libjpeg-turbo	a78c772b57d3dd6b70cdfd239493112b396a0485
+main/libmd-1.1.0-r0.apk	armv7	BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain	ce68e087303f5b45d3d59e3b19b186307287999e0494cf6a76cd0467492041dd	libmd	73e716067b9edc32c4cc7818cb7d206e57fdde15
+main/libmount-2.41.6-r1.apk	armv7	LGPL-2.1-or-later	4532e621f429ef60d74f56ba472661f0eeb24401927d754ee1d0dbd63924d8c1	util-linux	b91fb14e28957c6f5a13c02eb9ec136c82ebd50e
+main/libncursesw-6.5_p20250503-r0.apk	armv7	X11	e19a68ea2005e6c238d22ffe770b6da524a904277c40130dfd32566bf0035c87	ncurses	3fefbe8dda8b3e85458edb190e2f3a69ad16035c
+community/libnotify-0.8.6-r0.apk	armv7	LGPL-2.1-or-later	72f648331066348a200237c6226839cb34cc067d5e450e7a498443a18cd776f7	libnotify	75ee19d34dbc755c608097fb24a3b064260740d9
+main/libpciaccess-0.18.1-r0.apk	armv7	X11	a441681e463e0cf74eb4fe6bf2d5bd07da79ba400082ea21625a9328a1b836cb	libpciaccess	9bda3b34ae265f5b18e3e0de94261e63dbe8d586
+main/libpng-1.6.59-r0.apk	armv7	Libpng	124ac3dc1547a88454ddf695201089576b3936e924ccbcfaf9dcd67a16788034	libpng	e95748873fa2f7e0e54cf27557fe0deff27b6c80
+main/libproc2-4.0.4-r3.apk	armv7	GPL-2.0-or-later AND LGPL-2.1-or-later	828639ca15a8db68e71bfa76614081195fe9efede21d1f77b2bfd676b5e7b56d	procps-ng	0bf3aeb7a31d4da95efd89a0620d2aca8fb4a06a
+community/librsvg-2.60.0-r0.apk	armv7	LGPL-2.1-or-later	dc1b813e2593ea83963235c0f2592bd07de96bbc380d4a65c41738cac9333ba0	librsvg	329f3407b54d778a7ebe251a51f96dfe6bdd721f
+main/libsharpyuv-1.5.0-r0.apk	armv7	BSD-3-Clause	9d9014bfb75f589bae1b49450c9d4093bbfd8db34776246f121e2b277aa44473	libwebp	5494fdecea7831c01f277cf8ca80719d02f47771
+main/libsm-1.2.5-r0.apk	armv7	MIT	a55327504597d3fdc4c06d445176e70a7821d089df17ef02e8af213ad4d151e2	libsm	b1ad94dc4022b4397665817e1dabc08afe2773e2
+main/libssl3-3.5.10-r0.apk	armv7	Apache-2.0	c21636b9071181a3a0ec0146e622c300e8bf09ec37c980a27e23f802e246bfb3	openssl	f8fa79965fd31253ef78cd8b81743935fb50ff5a
+main/libstdc++-14.2.0-r6.apk	armv7	GPL-2.0-or-later AND LGPL-2.1-or-later	a40c254fc9a2751a26c853cb45740065ba66204fe9a37c5b78a88603d4b52dd5	gcc	fbf60319be3bbaf6dd32ef55cc6fb7189e05c266
+main/libtasn1-4.21.0-r0.apk	armv7	LGPL-2.1-or-later	ed1be17b797aec01b2324a70e7dc5715324280c1a371f18a8b35bc5fd055c15c	libtasn1	720f0a85f776c2020d1c4f420b849673cfc1213f
+main/libunistring-1.3-r0.apk	armv7	GPL-2.0-or-later OR LGPL-3.0-or-later	0a439b637dc37d1ede4dd10bdbbf051019013ea9a44277be358014be6f5fd506	libunistring	22200a467cea998010743cc288889dbde0496d4a
+main/libuuid-2.41.6-r1.apk	armv7	BSD-3-Clause	1d4ae06485e4e61e4325cd51d567c58ee3dbbfebcfd93331ff381ee0509fe039	util-linux	b91fb14e28957c6f5a13c02eb9ec136c82ebd50e
+main/libwebp-1.5.0-r0.apk	armv7	BSD-3-Clause	3a9d5d9b3094fb9207e9fe632b5d6aa20205dfdb0ec6904788ddae5cee1bd35a	libwebp	5494fdecea7831c01f277cf8ca80719d02f47771
+community/libwnck3-43.2-r0.apk	armv7	LGPL-2.0-or-later	c26b80f6b1b011cb853246fb28bc1ce50fbcab4e351e97fd357a88c08073cfd1	libwnck3	eb688285574fff0efced71e9e3f5e92fc6978212
+main/libx11-1.8.11-r0.apk	armv7	X11	e2eb464d38d2e489140a8b00b7e37b4d1a7935fef47a1a1463512af88d225ee2	libx11	857ef3b9553dcb3927c61119359520902fd2f710
+main/libxau-1.0.12-r0.apk	armv7	MIT	6562e84adffb9a5a0ecb16061f3076f9f3560e25f3b1fa901b2e13357e3f69e9	libxau	c911b00ecb8f42c3281d4be61ce9acb4fe985a14
+main/libxaw-1.0.16-r1.apk	armv7	MIT	77903a203e4c085fb8f809648a4d66c169521981017abedbce465f7d007b58c4	libxaw	614e9166706cec427fc3d907b8d981390a42e088
+main/libxcb-1.17.0-r0.apk	armv7	MIT	12ad2ee662ebd6821009416ac9352b8b10386c1cc25ed62a10fd8012c825367a	libxcb	56abd9107430e190174cbc368cf4d9faa6bdd758
+main/libxcomposite-0.4.6-r5.apk	armv7	MIT	de8f6c44bc241314a5f9748ddb786ca27715633259e7e94ee7e6cc63b97a9c74	libxcomposite	614e9166706cec427fc3d907b8d981390a42e088
+main/libxcursor-1.2.3-r0.apk	armv7	MIT	7638c23e3b51a14f12dc1f34eab6bc80d12c079c9ccc6c90e02d866876a7b102	libxcursor	1d6d12ed6f5cc1fc2e382d0bdc6fc90712745e8a
+community/libxcvt-0.1.3-r0.apk	armv7	custom	2b0dddce6438b32ec1769b673ca3dbfb0724c9af2eae00730dd70c9cd7e7bd36	libxcvt	68e887cbf59009caf08c641174e4d706c87074d7
+main/libxdamage-1.1.6-r5.apk	armv7	MIT	638f38a2d37ad098d10606d0ef00e8804d9e45a90f1e9a6e71d2ab3a7bf7141e	libxdamage	614e9166706cec427fc3d907b8d981390a42e088
+main/libxdmcp-1.1.5-r1.apk	armv7	MIT	2d19db42e5acff4e9a5bc10d60c66e470416e3d72a018c81ffbdb022a90f2ad7	libxdmcp	614e9166706cec427fc3d907b8d981390a42e088
+main/libxext-1.3.6-r2.apk	armv7	MIT	241db1924993aa24e3abe03f4defc4477b7e0469b7d9d53d8b18bb2b5bb133ad	libxext	614e9166706cec427fc3d907b8d981390a42e088
+community/libxfce4panel-4.20.4-r0.apk	armv7	GPL-2.0-or-later AND LGPL-2.1-or-later	af43b9350c1d48a74378511e9e602d788456db6e00d38e41892892c12fa292bf	xfce4-panel	9a1fe01c4060b8677e6d4206b86b169f38f83437
+community/libxfce4ui-4.20.1-r0.apk	armv7	GPL-2.0-only	4a1f0238dcbca004bb103e22bd1e6ce6115ace31ea864d9adec168f1638230ea	libxfce4ui	4c3864c9445726bd07a4a7f9e9cf47e4a7631049
+community/libxfce4util-4.20.0-r0.apk	armv7	GPL-2.0-only	3f4229cceb4b5cb347026b11b1b3a11c17fc502f37d8e13a2b4f86521ebe6659	libxfce4util	ec1231f1fb79eab07be0952ebf61d7a02dbeeff2
+community/libxfce4windowing-4.20.3-r0.apk	armv7	LGPL-2.1-or-later	74c60d4d81af461de81f80e1218fb01af953386fcd9de7cc60e0ee83250cb8bd	libxfce4windowing	aecd8a0c97c3788cc27dc13f7d7469a3861f8e20
+main/libxfixes-6.0.1-r4.apk	armv7	MIT	199a3d1c3f0c9c828f2ffcfbf4a1ef3fc2da0b60d5cbb92e8eb10ffb3e9a67c3	libxfixes	614e9166706cec427fc3d907b8d981390a42e088
+community/libxfont2-2.0.7-r0.apk	armv7	MIT	14684dcaef2bf89b8a2a6b81b9da3c35b36791d8f4980724355d5940837fe3ee	libxfont2	82328476b26cd74c105f4759a9cd9c271b5bb75f
+main/libxft-2.3.8-r3.apk	armv7	MIT	4814f4a1e0cf4d1bcbf5d3b1b95cb986214459eb1c32f7057e25c71c73627027	libxft	614e9166706cec427fc3d907b8d981390a42e088
+main/libxi-1.8.2-r0.apk	armv7	MIT AND X11	90ddb047c41cbf28f97aba77a4aff19b0666a11bce0a9eadbfa98c64e5db921e	libxi	c8f6e25cf06e780fa669e89d6b1468edeac5714b
+main/libxinerama-1.1.5-r4.apk	armv7	MIT	d8800f726ef54345f7c652830a5362ca285b924fb629de55e5c236998a473c5c	libxinerama	614e9166706cec427fc3d907b8d981390a42e088
+main/libxkbcommon-1.8.1-r2.apk	armv7	MIT AND MIT-open-group AND HPND AND HPND-sell-variant AND LicenseRef-digital-equipment-corporation	5fbbd6549a3004d13ea44347dd0a94b926ddea97e699a923a199dc2d565d15e7	libxkbcommon	0bbcc16cbd21758cab1ee29c487e85ba8dc4f3b9
+main/libxkbfile-1.1.3-r0.apk	armv7	MIT	685b97cc2cf38a28f1b80c4c1f79adfa725a4ee9024fdaa7b0ceb390bdc4ae2e	libxkbfile	b1d387b24ddf55940c59aff7cc326d1df88f7ed6
+community/libxklavier-5.4-r8.apk	armv7	LGPL-2.0-or-later	492277ea1ae09c88fb2c3200448d8e3d2de4273466ab6a4a1f85f152f762fb59	libxklavier	33283848034c9885d984c8e8697c645c57324938
+main/libxml2-2.13.9-r2.apk	armv7	MIT	315f3a5d8be5d0dc6f924413e086cae5f4fa9e82945be18c9a955e24109beb43	libxml2	f08157816b73e90320b4958932dccf76c6412bd1
+main/libxmu-1.2.1-r0.apk	armv7	MIT	b6634e13afa245da6f86abf3acd0b10c1e12469928b7f5783bd276410cc48648	libxmu	02a824efdb1a6591d6be6f91c41a3431e7748b38
+main/libxpm-3.5.19-r0.apk	armv7	X11	55b5baf92c999aade5feef2e01556ca60e175b3ca42a604a7cc63f52d3e01a6b	libxpm	6a9b9cd9d79074041cbb7f4efb7e396169173dc1
+community/libxpresent-1.0.1-r3.apk	armv7	MIT	937c89036a32118ce64265bef9ef74c01c77fce04b6eacf780f5bcadf9e2a383	libxpresent	614e9166706cec427fc3d907b8d981390a42e088
+main/libxrandr-1.5.4-r1.apk	armv7	MIT	a73e95407f6d48f464c732d7d437839637db76b981fa0a046366cb8c53a7de76	libxrandr	614e9166706cec427fc3d907b8d981390a42e088
+main/libxrender-0.9.12-r0.apk	armv7	MIT	ee37329f614a5a9ca1b69442cd898e18df33e0a62c06e45422d8d837b5a142b4	libxrender	74030d4140b68e8d4d36a357751f156ab31840c2
+community/libxres-1.2.2-r3.apk	armv7	custom	d93034bc5d812ab4a8b280f075309e7924b3c9ff39c316c7257cd4b15bfbc31a	libxres	614e9166706cec427fc3d907b8d981390a42e088
+main/libxshmfence-1.3.3-r0.apk	armv7	MIT	da0d11014d548030a2be292684618ffb4a9cc3178db295597a6a892fb19f1ae6	libxshmfence	8bac74716d06c84627ab02d101fd9d2bafd0a34c
+main/libxt-1.3.1-r0.apk	armv7	MIT	888e1dac9e775285044af68572056098f30643968bb0e5034e9b4b2b8905e800	libxt	60222ebeadec75e483e49194130c6963d0fcbf75
+main/libxtst-1.2.5-r0.apk	armv7	MIT	4ba50416f07f2e99e4ab3287e42f6de3a40a2fd06e4835dd098b58a5651b6d3d	libxtst	f285d63f704f8e1c74e14ca7abceb419383922c9
+main/libxxf86vm-1.1.7-r0.apk	armv7	MIT	1059db01e317d768faa40711ea158aff987c3c97784fd6ce10fa7c333bb811bf	libxxf86vm	1d33cdc5eccb275f8411d55b72958858dc4f53fd
+main/linux-pam-1.7.1-r0.apk	armv7	BSD-3-Clause	2c6f9bcc6125997078bbeb84891fa6762de1ab993c73a2f2ae7e9ef453190429	linux-pam	2999dc18dd4a2dd0fd19355b4131a3440d7951e3
+main/llvm20-libs-20.1.8-r0.apk	armv7	Apache-2.0	fb8c81b1580ededa9d833ff62d620804815f42bb180d97993f765744d999d72a	llvm20	9cf763a63d7ef49e00a4c6becac86468771fe592
+main/lz4-libs-1.10.0-r0.apk	armv7	BSD-2-Clause AND GPL-2.0-or-later	467888cde748f5c266679498794069a10976d3271f95d3a97efce4c094c16448	lz4	a886e2e46171e6d5991dc91c492ae748a83b40e4
+main/mcookie-2.41.6-r1.apk	armv7	Public-Domain	ec28f1632fa7745c62313d3b180a18521b30306c5bf0485ea07e5eccd4b77a63	util-linux	b91fb14e28957c6f5a13c02eb9ec136c82ebd50e
+main/mesa-25.1.9-r0.apk	armv7	MIT AND SGI-B-2.0 AND BSL-1.0	befbd606ce680b4aa5f7cd6f3d9f6da89fae457100961b630ccab604dd586a6a	mesa	dd9d35b82a5100ea5a3440943a74ab3bf71db4e5
+main/mesa-gl-25.1.9-r0.apk	armv7	MIT AND SGI-B-2.0 AND BSL-1.0	6eb88e6fd5bd9b6f32b3b3663160b18195c42ee5973f6a3b55f0a7a8089f2cfb	mesa	dd9d35b82a5100ea5a3440943a74ab3bf71db4e5
+main/mkfontscale-1.2.3-r1.apk	armv7	MIT	4174d4ca329dc9205dc12c1bb7011c154b235379daf7f31f790ca476df3f9105	mkfontscale	d3b558e1b8572decb53ac74fe4f3a5393fdb2eb9
+community/mousepad-0.6.3-r1.apk	armv7	GPL-2.0-or-later	243cdf21e0bf87689de9e1f19562999c4ef7a86a36305caee8f253c3077bc747	mousepad	110f73e27e885dc37ba757ff188afbf75fbf92b8
+main/musl-1.2.5-r13.apk	armv7	MIT	f6f874092f120ea418d72abf554ac114c4aa34618ae5be84dc7cb3e48e614422	musl	ddaf59b84bc6983a37d6e24d2210c2c4791642bb
+main/ncurses-terminfo-base-6.5_p20250503-r0.apk	armv7	X11	a9cf3310cd9da3495c4f6064b61267034bf0c8e14944285ea2451674abcf5b88	ncurses	3fefbe8dda8b3e85458edb190e2f3a69ad16035c
+main/nettle-3.10.2-r0.apk	armv7	GPL-2.0-or-later OR LGPL-3.0-or-later	792b73ed3f0fd66c70c0438dd92ff67d6c3161e4379b644238aa7ab13cb6e658	nettle	d1a58b83bd3186946ce6c0d5e1ee2bf9a8592bec
+main/p11-kit-0.26.2-r0.apk	armv7	BSD-3-Clause	488a5501a79c0012471fe8cf793e9954c697fba3394929d6b8979125e9a0ed0b	p11-kit	63236622fcbb6476e5727bb6213fcd48fe7ff6fc
+main/pango-1.56.3-r0.apk	armv7	LGPL-2.1-or-later	bfbdb8c908764b2466b2da09ad5673bce4367ab9413cb5e3d9769d74a19331b3	pango	7072d5b4762ad6280669406526c5f391e444800e
+main/pcre2-10.46-r1.apk	armv7	BSD-3-Clause	0535acf27d045fe38b2e48328898914a8f0aeeeac7e79206624744f99b8a3ccf	pcre2	f5ca111ded52f3c1f4298b09e118af54fba80aa1
+main/perl-5.40.4-r0.apk	armv7	Artistic-1.0-Perl OR GPL-1.0-or-later	e05f33f185d717bfcbd9afae9c4408c6bc34fbd80986592e729a22dd0077729a	perl	3dc7e75dc15209dcdf940bea52ec094d29e0ad73
+main/pixman-0.46.4-r0.apk	armv7	MIT	dc6bbca3c1ea88fb6cef04785e88d3d1d152e8d506200693b94192234fd113a6	pixman	43db2f639237fba90ef09320e83f847561d9b0fc
+main/pkgconf-2.4.3-r0.apk	armv7	ISC	e9aafaf6c0cb8bf0ecb3d8b7986d46fa639ca411eca6ac7a174ca58bb626e5b4	pkgconf	5be535df8a0565ca60a69a44601937d4288e353c
+community/polkit-noelogind-libs-126-r0.apk	armv7	GPL-2.0-or-later	c1fc18f194655582572427e98cf5dfde9075ded2fbb4d27618b319cb73ba609e	polkit	77ce154b13a366a8f4ee9be915b72caf0e06a245
+main/procps-ng-4.0.4-r3.apk	armv7	GPL-2.0-or-later AND LGPL-2.1-or-later	09f1348ac74608cc2fe4003de30dec79c5702c9b4e28126f09babe9eb7640bac	procps-ng	0bf3aeb7a31d4da95efd89a0620d2aca8fb4a06a
+main/readline-8.2.13-r1.apk	armv7	GPL-3.0-or-later	e1b9682b4de5bbbd02af718be44cf5dab71b5ef0e1c9ba0d21affe1d540cf2a3	readline	be0833caee3020f089f02c5d7223e971a9a11ffb
+main/shared-mime-info-2.4-r6.apk	armv7	GPL-2.0-or-later	afc526db77772d5da2a1ac6e310132fb653fa936c7e1ea64e237f1d03a2d5a8b	shared-mime-info	928e1a4d6ab69057a9b8db5dd8b3077e06a0c0ec
+main/skalibs-libs-2.14.4.0-r0.apk	armv7	ISC	073660103134862edeb6a7abaae2f63899caa0c5303e2e9ebda8710f05151f69	skalibs	b9c5072464571b09666b65869410ee3d40d2ebb2
+main/socat-1.8.1.3-r0.apk	armv7	GPL-2.0-only WITH OpenSSL-Exception	5fef7e46e9e10b2e40f0f8d6b88c31a9434480d801ec1cb65aeaa5c8d90cfd1e	socat	81db0dd118ad2b7e90607790f29d28642bd6c7bf
+main/spirv-tools-1.4.313.0-r0.apk	armv7	Apache-2.0	524c264bd03c1598ff0a1080067069e3e8b6a0475a4294c1132f4b88f7aae2b2	spirv-tools	5e92a103a8ac7baea97f089965f902c4b738c191
+main/ssl_client-1.37.0-r24.apk	armv7	GPL-2.0-only	e1070050c836baa582d7315ab1c32626ce3e3ec6610b4b861c1d1bff88e95efb	busybox	e5808491252be4fa64843c0390813fd8d33edb40
+community/startup-notification-0.12-r8.apk	armv7	LGPL-2.0-or-later	45d6b4ce7afedf3f41f55d98d59bb7e0b9b9fdc5de0b848a48cdad5ba69f8ead	startup-notification	2f99c9e0b8bca06e7dd4994d08e96cc8df138b0d
+community/thunar-4.20.3-r0.apk	armv7	GPL-2.0-or-later LGPL-2.0-only	259a04041117a41a14057092c011f3cd9d9b8de971d6b82ab55167e1b8b2b465	thunar	bbf4343c7186784db5e011334b501f8bea2e0a85
+main/tiff-4.7.2-r0.apk	armv7	libtiff	3fc78d8fde08852bc460a4703cdb3136af0eb58c6ce32bb40b69af06d0422211	tiff	a19ba329cabf74e010b845cae4368898ba6dbc03
+community/tigervnc-1.15.0-r0.apk	armv7	GPL-2.0-or-later	2a030293ee0b84e404853aafa0045cb17c76b83a9312914a2ba622b3e3c25ecc	tigervnc	21a12963455b9340128ced2f4b16544b27032d8b
+main/tzdata-2026f-r0.apk	armv7	Public-Domain	c7fd675725d21c50fac9a464adf4612e306c38f6a04fd5474270aa9fdd4714e5	tzdata	ab5f4cab3da6422f90c404a16df1415092ef632e
+main/util-macros-1.20.1-r0.apk	armv7	MIT	b4567a1373990c714def3300d06d7bb962584197f2083bbcb461d5353529a05f	util-macros	703e2dac1c698c3d15461b47b9a3952fe5a92107
+main/utmps-libs-0.1.3.1-r0.apk	armv7	ISC	6d7618de5e6e2f5fc4e52655fba4b56f0005aac7d2d9a0d9917f63750117a115	utmps	b8ca1510561d9fa9594fd4e3b5223d7749e6da0a
+community/vte3-0.80.4-r0.apk	armv7	LGPL-2.0-or-later	6912a504edf7f20cc6ae5b2922fffcf7464a4229626e34a435ba8f9d01cf7cbe	vte3	57464d9db5a4c317ae648531872a6e1f28b9aadb
+community/vte3-profile-0.80.4-r0.apk	armv7	LGPL-2.0-or-later	6f04e66ecfc9dee6de860d215c6b4635e234c8f3d2815f1958a191cc21152bd4	vte3	57464d9db5a4c317ae648531872a6e1f28b9aadb
+main/wayland-libs-client-1.23.1-r3.apk	armv7	MIT	0abad920ade5fb071a0e33c83d87b067a8b3b0777a6dd943bb04b0f386bdc031	wayland	4abf33c74f2d6576e60fa01507040e9137709fc1
+main/wayland-libs-cursor-1.23.1-r3.apk	armv7	MIT	9ca9544ac159a39d8d61e2d672fcd71275bf24c2c12c39c2497d2ceae1e0c84f	wayland	4abf33c74f2d6576e60fa01507040e9137709fc1
+main/wayland-libs-egl-1.23.1-r3.apk	armv7	MIT	34bcd4043972e2c35b359017695436c97eccef4fb6929b772247cb9fd5e02682	wayland	4abf33c74f2d6576e60fa01507040e9137709fc1
+main/wayland-libs-server-1.23.1-r3.apk	armv7	MIT	4420de76eff63a7a56d7d473f21a5cce26552c196742af54a98b25b9aa77bcfa	wayland	4abf33c74f2d6576e60fa01507040e9137709fc1
+community/xauth-1.1.3-r0.apk	armv7	custom	993141a4193da7ac5e4b462382cd69b951ecc9304e59e82755e46714c3edb9b3	xauth	aa3bb663ec5043c18fa20c04a451b94c8bd3b9c9
+main/xcb-util-0.4.1-r3.apk	armv7	MIT	335a6d11d541a8d75e2c022fa34fea4d1e3bc6d1741e9a7215e0ec78361677a7	xcb-util	33283848034c9885d984c8e8697c645c57324938
+community/xdotool-3.20211022.1-r1.apk	armv7	BSD-3-Clause	18c6689e9842017dff3845d1855a3cfc085eb51591970edf16c0392d8a722f88	xdotool	40ea6c48d709733051b824abfc3d0ed2309ae339
+community/xdpyinfo-1.3.4-r1.apk	armv7	custom	0acd5bd9ef1a555630587a1ecf651bfa34eebc4f58411c25a87e6ba267491d40	xdpyinfo	1c8874eacceeaf02712129a30a1bbdab7be04528
+community/xfce4-appfinder-4.20.0-r0.apk	armv7	GPL-2.0-or-later	567a1e180dbed336b1b32ab67d0087f1640cc715905f788a585237ae6cc339a8	xfce4-appfinder	5add03b41ce1184a93da7100c04090b9f893d2a9
+community/xfce4-panel-4.20.4-r0.apk	armv7	GPL-2.0-or-later AND LGPL-2.1-or-later	9a9bf0fedb65e057587bd1a009713b0a10fecf3221ca188dc0c997101446ae95	xfce4-panel	9a1fe01c4060b8677e6d4206b86b169f38f83437
+community/xfce4-screenshooter-1.11.1-r0.apk	armv7	GPL-2.0-or-later	b1d355432b7b7b51796de95b962472a8c71e7375cf4e088aa3359694e986ff53	xfce4-screenshooter	ab89e8b8993a729930bde91de1a3bde4d6cd375a
+community/xfce4-session-4.20.2-r0.apk	armv7	GPL-2.0-or-later	93a0c79b04cfbab4ee69f5ab4efb6d4854a3c1e395a82064c5a6e9fec4865739	xfce4-session	9f89295a2b687b5613856db4c30968fd0a87c192
+community/xfce4-settings-4.20.1-r0.apk	armv7	GPL-2.0-only	c630241d317c63538c1b51d344e9a7895e0fe92b9a460cda29ae5a5929121a33	xfce4-settings	3a5f5fc5cbb850d56f6247872fa328eff6bd56e3
+community/xfce4-taskmanager-1.5.7-r0.apk	armv7	GPL-2.0-or-later	e187e928804beb58ad6cc08cbc22b0dd43c1744dffb551767304f758fb239ce0	xfce4-taskmanager	44289c92664667e8e47312f179137855f547ba7a
+community/xfce4-terminal-1.1.3-r0.apk	armv7	GPL-2.0-or-later	3e4a7f8a4aed338ac36db508bf7b897aeb820a0daf129060fb5c17c882644554	xfce4-terminal	2ba80945d3a79d7ec424e6de2bced072d63020be
+community/xfconf-4.20.0-r1.apk	armv7	GPL-2.0-only	0029f38d6715fe97ace60063ba634413cc41cebc01a1c1432d041e95f4538ce6	xfconf	cb27080ea17eaf81c85df58be14c8dfcff368bb3
+community/xfdesktop-4.20.1-r0.apk	armv7	GPL-2.0-or-later	8d681a1b9b29a63c439824d7f5494e349dc053dcd2b537b419844936e3ff70b3	xfdesktop	44970ec1c11107f27a26b2c4374d349a110d0a57
+community/xfwm4-4.20.0-r1.apk	armv7	GPL-2.0-or-later	6b758e55b17eeb44779e77ae942e3234def754d757a1e3f5cbceab3b8a5d1cee	xfwm4	8814485de91035d5883b20a68686cd295e50354d
+community/xinit-1.4.3-r0.apk	armv7	MIT	e07ead3f9cc23e634dd901f85d81fca6c0542fd868dc776d4f5d60e2a72a0b58	xinit	5c709d4484073ee7a65a44d44e2d0704b61f12c0
+main/xkbcomp-1.5.0-r0.apk	armv7	MIT	9067696fcc3448528cbb034353c813a347addc1dc32e13bcceb46665cfd1fb26	xkbcomp	7cce7621b7ca94b8be482625a456e7d31dc5d1cb
+main/xkeyboard-config-2.43-r0.apk	armv7	MIT	e5f85d7aac9a1b3dc02d92232fe983b37c1b47619966621c49275c842cd2c868	xkeyboard-config	4f37a562ee62763122c3f5d5060f2ee6ba0d01ea
+community/xmodmap-1.0.11-r1.apk	armv7	MIT	5c06f3436dba24dbdc802116776918ff4c9743dcab08e4de3852a3b90c4b464e	xmodmap	1c8874eacceeaf02712129a30a1bbdab7be04528
+community/xprop-1.2.8-r0.apk	armv7	MIT	8c327d2c244b5b1bb5c2ab7d8b08b7b92fbd144507204593837abc0aac546bef	xprop	6867e384dbfbd0b8efadbca989e9778190e89496
+community/xrandr-1.5.2-r0.apk	armv7	MIT	47442c7cc2c20c7d500e6f99e3ed6672efa797eff9816e71ffe343f4c8e88da8	xrandr	fad4c74ebc333376b7e80f08d42d13f2bcffdac9
+community/xrdb-1.2.2-r0.apk	armv7	MIT	0818c7411275e6572522de949a32494b98c400edbd3ff2d8757040a0f24a098b	xrdb	6867e384dbfbd0b8efadbca989e9778190e89496
+community/xsetroot-1.1.3-r1.apk	armv7	MIT	65c535064034185e9c4c27d38f402c3e894b947dcde3953b33b55b51b0fd33b6	xsetroot	1c8874eacceeaf02712129a30a1bbdab7be04528
+community/xterm-399-r0.apk	armv7	MIT	d1bb0e67ff7d8f0c5cae1d6ff55324c405db069a51acd777d15379ec59b4207e	xterm	4a5d6084404d7aa7ab35f2234ef5ecee1d7022c7
+community/xwd-1.0.9-r2.apk	armv7	custom	220933f74fdd4de8207eb5af3811d786bee5be2bf3f5d92e256ffc6b6892fa8a	xwd	9e2b12b780de7b2605b877273ec4f3179e619130
+community/xwininfo-1.1.6-r0.apk	armv7	MIT	8d8b1f5a435e0914835d5e129e7ac0a37e5df280048db0b7ba0b797c8a25ef89	xwininfo	55a9d95d44c8c4830342df61685d7f3f97a5b4e6
+main/xz-libs-5.8.5-r0.apk	armv7	GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later	e78c1b5721b1d04effba5dbb7195805e9435d24378c2fa18f6ea867e11453c24	xz	289357ec7195af033bf305dd199f2a414d8d264a
+main/yaml-0.2.5-r2.apk	armv7	MIT	3b3406277af9a43f8063f0c377d3954615fb0910dc7de469a935643f2d6deccc	yaml	8bac74716d06c84627ab02d101fd9d2bafd0a34c
+main/zlib-1.4-r0.apk	armv7	Zlib	9221831e1794df19108e0b36a6f4e5ea5683e77bb29cf127990b629c7e59c8e1	zlib	a01d2885b6dc5443913a4a40f3689984ab66e7bb
+main/zstd-libs-1.6.0-r1.apk	armv7	BSD-3-Clause OR GPL-2.0-or-later	122bb0d2e0a1c705cf76c57970cdda6283a1ec6fdcc148bf8579024a598d7b9c	zstd	6976715f48fa7f64eff750fa550f4047844b521a
