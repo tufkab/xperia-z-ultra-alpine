@@ -2,6 +2,8 @@
 
 **C6806 · Togari · ARMv7 · Progress snapshot, 26 December 2026**
 
+Disclaimer: The entire project was vibe-coded.
+
 One Xperia Z Ultra cold-started Alpine 3.22.8 and Xfce from internal eMMC on battery alone, with the microSD removed. A test file survived a reboot with the same checksum. A later installed build ran the desktop on the Adreno 330 GPU. Both cameras also produced live previews in a **temporary RAM session**.
 
 This is a collection of development sources and hardware test results. There is no installer, bootable distribution image or independently reproduced build. The installation replaced Android userdata. Restoring the original boot partition alone cannot recover that data.
