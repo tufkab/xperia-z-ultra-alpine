@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [Build limits](setup.md) · [Hardware evidence](verification.md)
 
-The two source packages were prepared on 25 December 2026. Their folders are browsable copies of the archive contents. Use the base first. The addendum extends it and cannot build independently. The later camera work appears only in the test summary.
+The two source packages were prepared on 25 December 2026. Their folders are browsable copies of the archive contents. Use the base first. The addendum extends it and cannot build independently. The [camera candidates](camera-upload-candidate/MANIFEST.md), [later component sources](upload-candidate/SOURCE-MAP.md) and [boot and root filesystem candidates](boot-rootfs-candidates/SOURCE-MAP.md) are separate from the archives.
 
 | Package | Archive size | Members | Integrity files |
 | --- | ---: | ---: | --- |
@@ -32,7 +32,9 @@ Some files carry GPL-2.0 or GPL-2.0-only notices. No project-wide license is ass
 
 ## Evidence and exclusions
 
-The internal installation, Wi-Fi, touch, audio and Adreno summaries draw on the corresponding project reports dated 25 December. The 26 December media report describes separate RAM trials. The [base validation record](Togari-source/docs/validation.md) predates those trials. Raw reports and logs are excluded because they may contain private context.
+The internal installation, Wi-Fi, touch, audio and Adreno summaries draw on the corresponding project reports dated 25 December. The 26 December media report describes both temporary trials and an installed Venus test. The [base validation record](Togari-source/docs/validation.md) predates those trials. Raw reports and logs are excluded because they may contain private context.
+
+The later [PRIME browser](prime-video.md), [Krait scaling](krait-scaling.md) and [Togari Touch](touch-ui.md) notes draw on separate deployment records, measurements and file checks. Neither ZIP contains those changes. The existing local player and Xorg input helper serve different roles from the accelerated browser and the touch shell.
 
 No paired boot or recovery images, backups, radio identities, credentials, network profiles, firmware blobs, calibration files, device trees extracted from the handset, root filesystems, compiled modules, camera captures or microphone recordings are included. Firmware references in code and build notes identify external inputs.
 

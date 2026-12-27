@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [Source map](artifacts.md)
 
-The following results come from development reports and tool output from the main Xperia Codex chat for one C6806. Each checkpoint used a specific configuration. Only the archive and documentation checks were repeated for this source snapshot.
+The following results come from development reports, recorded test output and file checks for one C6806. Each checkpoint used a specific configuration. The hardware tests have not been independently repeated.
 
 ## Earlier checkpoints through microSD startup
 
@@ -52,7 +52,7 @@ See the [base validation notes](Togari-source/docs/validation.md) for measuremen
 
 The installed image matched the temporary trial by SHA-256. After reboot, Xorg and Glamor ran Xfce at 1920 × 1080 using Mesa 25.1.9 Freedreno FD330. The test checked four pixels per draw across 300 shader draws. All 1,200 checks passed with zero SMMU faults. Wi-Fi associated, Bluetooth powered up and PulseAudio listed the speaker and microphone. Those service checks do not repeat acoustic or peer tests.
 
-Mesa reported OpenGL 3.1 and OpenGL ES 3.0. Two startup MDP5 underruns were logged. Thermal cooling registration was observed, but sustained throttling, browser acceleration and application performance remain unverified. See the [graphics test and integration notes](Togari-Adreno-source/README.md).
+Mesa reported OpenGL 3.1 and OpenGL ES 3.0. Two startup MDP5 underruns were logged. Thermal cooling registration was observed. That test did not measure sustained throttling, browser acceleration or application performance. See the [graphics test and integration notes](Togari-Adreno-source/README.md).
 
 ## Camera previews in RAM
 
@@ -76,4 +76,12 @@ Autofocus and photo saving remain unverified.
 
 **Later installed test.** Tool output from the main Xperia Codex chat recorded a successful boot write and reboot followed by automatic Venus startup. The internal playback check passed with 300 rendered frames of 1080p H.264 video and AAC audio. A separate check matched all 150 hardware-decoded frame checksums to the corresponding software reference checksums.
 
-The [Venus results](venus-trial.md) cover one prepared handset. The one-minute run belongs to the RAM trial. Both prepared source archives predate the Venus and Togari Video work. Other codecs, browser video acceleration, long-run stability and an independent clean rebuild remain unverified. Cellular service, GPS, other variants, repeated recovery cycles and Android rollback also remain unverified.
+The [Venus results](venus-trial.md) cover one prepared handset. The one-minute run belongs to the RAM trial. Both prepared source archives predate the Venus and Togari Video work.
+
+## Later browser, CPU and desktop checks
+
+The [PRIME tests](prime-video.md) recorded hardware H.264 decoding in Firefox. A temporary boot passed two wake checks but failed the zero-stall criterion. After the later boot update, readback matched the written image and the startup checks passed. The installed browser recovered from a renderer timeout. Its 47.84 painted fps average came from a muted local pattern. The separate online decoder counts came from temporary sessions.
+
+The [Krait policy](krait-scaling.md) reached 2,150,400 kHz on the first installed PRIME startup. The [touch session](touch-ui.md) later passed scripted keyboard checks in both orientations. File hashes identify the final runtime files. They cannot establish physical gesture reliability or prove that every earlier test used those revisions.
+
+Other codecs, long-run stability and an independent clean rebuild remain unverified. Cellular service, GPS, other variants, repeated recovery cycles and Android rollback also remain unverified.

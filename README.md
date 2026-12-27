@@ -17,6 +17,8 @@ This is a collection of development sources and hardware test results. There is 
 | Installed graphics upgrade | Xorg, Glamor and Mesa Freedreno rendered the 1920 × 1080 desktop on FD330. Xvnc remained available as a fallback. |
 | Temporary camera and video trials | Both cameras produced live previews in RAM. A separate temporary Venus trial played a one-minute H.264 clip while the earlier Adreno installation remained in place. |
 | Later installed Venus test | Tool output from the main Xperia Codex chat showed automatic Venus startup after a boot update and reboot. The player rendered 300 frames of 1080p H.264 with AAC. A separate comparison matched all 150 hardware-decoded frames to the software reference. |
+| Installed PRIME and Krait test | The opt-in Firefox launcher opened YouTube, then played a muted local 1080p60 pattern. Firefox painted 47.84 fps over 32 seconds with 372 drops and one recovered GPU lockup. Guarded CPU scaling started automatically. |
+| Togari Touch session | A per-user Xfce launcher added edge gestures and an Onboard keyboard adjustment. Simulated presses passed after the adjustment. A fresh login with the final files remains unverified. |
 
 The reports cover different builds of one handset. A result on an earlier build does not certify every later configuration or another panel revision.
 
@@ -25,6 +27,8 @@ The reports cover different builds of one handset. A result on an earlier build 
 - [Setup and build limits](setup.md) explains the storage layout, startup behavior and component dependencies.
 - [Hardware evidence](verification.md) separates installed checks, RAM trials and open questions.
 - [Venus playback results](venus-trial.md) separates the two video tests. [Owner prerequisites](owner-prerequisites.md) lists what a person still needs to rebuild the system.
+- [Firefox and PRIME](prime-video.md) distinguishes the local player, classic profile and accelerated browser. [Krait scaling](krait-scaling.md) covers the hardware limits and earlier failures.
+- [Togari Touch](touch-ui.md) describes the gestures, keyboard changes and session checks.
 - [Recovery](recovery.md) explains the rescue options and why Android rollback remains unverified.
 - [Source inventory and licensing](artifacts.md) lists the archives, checksums, provenance and exclusions.
 - [Later source candidates](upload-candidate/SOURCE-MAP.md) and [camera candidates](camera-upload-candidate/MANIFEST.md) are unverified and do not provide a complete rebuild.

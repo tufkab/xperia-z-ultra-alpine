@@ -2,6 +2,8 @@
 
 Tool output from the main Xperia Codex chat showed that **Venus started automatically after a boot update and reboot** on the project's Xperia Z Ultra. The 26 December installation report records the same result. The installed test followed an earlier temporary RAM trial on the same prepared phone. An independent build from the public sources remains unverified.
 
+This page covers the local GStreamer player. The later [Firefox PRIME tests](prime-video.md) used a different application also called Togari Video. The [touch launcher](touch-ui.md) labels the GStreamer application **Local player**.
+
 ## Installed system after reboot
 
 | Check | Result recorded in the main Xperia Codex chat |

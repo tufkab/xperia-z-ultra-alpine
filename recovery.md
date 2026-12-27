@@ -8,7 +8,9 @@
 
 The installed Adreno build retains an Xvnc fallback for failed graphics startup. The earlier audio build is a private fallback candidate. No complete downgrade test is documented. A failed internal storage check can leave a RAM console. The paired temporary SD loader can run a separate RAM desktop while leaving the internal root unmounted. These options depend on previously prepared private materials.
 
-The media experiments used temporary images. Two superseded gzip builds overlapped the device tree during kernel relocation. Do not use them. A later XZ trial reached Linux. The final bundled camera preview image was checked offline only.
+The early media experiments used temporary images. Two superseded gzip builds overlapped the device tree during kernel relocation. Do not use them. A later XZ trial reached Linux. The final bundled camera preview image was checked offline only.
+
+The later [Venus](venus-trial.md) and [PRIME](prime-video.md) installations changed the boot configuration. PRIME also depends on matching files on internal storage. Its recorded boot readback and automatic startup checks do not demonstrate a downgrade or recovery procedure.
 
 ## If Xfce fails to appear during microSD startup
 
