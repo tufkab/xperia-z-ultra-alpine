@@ -1,0 +1,7 @@
+set -e
+cd "$(dirname "$0")"
+root="$PWD"
+mkdir -p build
+cd build
+../ffmpeg-6.1.2/configure --enable-cross-compile --target-os=linux --arch=arm --cc="$root/cc" --as="$root/cc" --ld="$root/cc" --host-cc=cc --disable-static --enable-shared --enable-pic --disable-stripping --disable-doc --disable-programs --disable-avformat --disable-avfilter --disable-avdevice --disable-postproc --disable-swresample --disable-swscale --disable-network --disable-autodetect --disable-everything --enable-v4l2-m2m --enable-decoder=h264,h264_v4l2m2m,hevc,vp8,vp9,aac,mp3,mp3float,flac,vorbis,opus --enable-parser=h264,hevc,vp9,vp8,aac,mpegaudio,flac,opus,vorbis --enable-bsf=h264_mp4toannexb --disable-debug --disable-asm --extra-cflags="-Wno-error=implicit-function-declaration" >../config.log 2>&1 || { tail -10 ../config.log; tail -14 ffbuild/config.log; exit 1; }
+grep -E 'V4L2|H264' config_components.h|grep ' 1$'

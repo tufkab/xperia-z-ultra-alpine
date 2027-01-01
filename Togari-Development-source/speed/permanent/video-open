@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+umask 077
+test "$(id -u)" = 1000
+profile="$HOME/.mozilla/togari-prime"
+fail() {
+    notify-send 'Togari Video' "$1" || :
+    exit 1
+}
+# Reuse the dedicated video window on a second tap.
+for win in $(xdotool search --onlyvisible --class firefox-esr 2>/dev/null || :); do
+    owner=$(xdotool getwindowpid "$win" 2>/dev/null) || continue
+    if test -r "/proc/$owner/cmdline" && tr '\000' '\n' <"/proc/$owner/cmdline" | grep -Fxq "$profile"; then
+        xdotool windowactivate "$win"
+        exit 0
+    fi
+done
+test -z "$(pidof firefox-esr || :)" || fail 'Close other Firefox windows before starting accelerated video.'
+test -p /run/togari-video.fifo && test ! -e /etc/togari/video.disabled ||
+    fail 'Video acceleration is unavailable. Try Web Browser instead.'
+test -r /dev/video0 && test -w /dev/video0 && test -r /run/togari-prime/libavcodec.so.60 ||
+    fail 'The video decoder is unavailable.'
+timeout 3 /bin/sh -c 'printf V >/run/togari-video.fifo' || fail 'The video service is busy. Please try again.'
+for i in 1 2 3 4 5 6 7 8; do
+    sleep 1
+    if pidof firefox-esr >/dev/null; then exit 0; fi
+done
+fail 'Could not start accelerated playback. Try Web Browser instead.'

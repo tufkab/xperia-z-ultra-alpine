@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ "$*" = "-v" ]; then set -- --version; fi
+base=$(cd "$(dirname "$0")" && pwd)
+export ZIG_GLOBAL_CACHE_DIR="$base/../../zigcache" ZIG_LOCAL_CACHE_DIR="$base/../../ziglocal"
+exec "$base/../../cross/ziglang/zig" cc -target arm-linux-musleabihf -mcpu=cortex_a15 -O2 "$@"

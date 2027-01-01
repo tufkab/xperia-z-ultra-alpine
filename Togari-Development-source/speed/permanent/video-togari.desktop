@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Togari Video
+Comment=Watch YouTube in Firefox with Venus and Adreno acceleration
+Icon=/usr/local/lib/togari-firefox/togari-video-web.svg
+TryExec=/run/togari-prime/video-open
+Exec=/run/togari-prime/video-open
+Categories=AudioVideo;Video;Network;
+Terminal=false
+StartupNotify=false

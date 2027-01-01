@@ -1,0 +1,58 @@
+#!/bin/sh
+set -eu
+umask 077
+test "$(id -u)" = 1000
+profile="$HOME/.mozilla/togari-prime"
+library=/run/togari-prime
+test ! -L "$profile"
+test "$(cat /sys/bus/platform/devices/fdc00000.video-codec/power/control)" = on
+test -z "$(pidof firefox-esr || :)" || { notify-send 'Togari video' 'Please close other Firefox windows before starting accelerated video.'; exit 1; }
+mkdir -p "$profile"
+if ! test -r /dev/video0 || ! test -w /dev/video0 || ! test -r "$library/libavcodec.so.60" ||
+   ! grep -qs '^qcom-venus-decoder$' /sys/class/video4linux/video0/name; then
+    notify-send "Togari Video" 'Venus is unavailable. Use Web Browser for regular browsing.' || :
+    exit 1
+fi
+test ! -L "$profile"
+sed -e '/"layout.frame_rate"/d' -e '/"widget.dmabuf.enabled"/d' /etc/togari/firefox-video.js >"$profile/user.js.tmp"
+cat >>"$profile/user.js.tmp" <<'PREF'
+user_pref("browser.sessionstore.resume_from_crash",false);
+user_pref("dom.ipc.processCount",2);
+user_pref("dom.ipc.processCount.webIsolated",1);
+user_pref("layout.frame_rate",60);
+user_pref("ui.prefersReducedMotion",1);
+user_pref("browser.tabs.animate",false);
+user_pref("browser.startup.homepage","about:blank");
+user_pref("browser.startup.homepage_override.mstone","ignore");
+user_pref("widget.dmabuf.enabled",true);
+user_pref("media.ffmpeg.v4l2.enabled",true);
+user_pref("media.hardware-video-decoding.force-enabled",true);
+PREF
+mv "$profile/user.js.tmp" "$profile/user.js"
+export GDK_SCALE=1 GDK_DPI_SCALE=1
+export MOZ_USE_XINPUT2=1 MOZ_ENABLE_WAYLAND=0
+# Apply the Freedreno workaround only to this browser and its children.
+export FD_MESA_DEBUG=nobin,inorder
+cat >"$profile/start.html.tmp" <<'STARTPAGE'
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Togari Video</title>
+<style>
+html{color:#edf7fc;background:#142437;font:18px sans-serif;text-align:center}
+body{padding:14vh 0;margin:0}
+h1{font-size:30px;font-weight:600;margin:0 0 12px}
+p{margin:0 0 24px;color:#bed1e0}
+a{color:#6de3cb;padding:12px 18px}
+</style>
+<h1>Togari Video</h1>
+<p>YouTube will open in a few seconds.</p>
+<a id="go" href="https://www.youtube.com/">Open now</a>
+<script>
+setTimeout(() => location.replace(document.getElementById('go').href), 4200)
+</script>
+</html>
+STARTPAGE
+mv "$profile/start.html.tmp" "$profile/start.html"
+export LD_LIBRARY_PATH="$library"
+exec /usr/bin/firefox-esr --no-remote --profile "$profile" --width 620 --height 414 "file://$profile/start.html"

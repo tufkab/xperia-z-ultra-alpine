@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+exec 8>"$XDG_RUNTIME_DIR/togari-keyboard.lock"
+flock -n 8 || exit 0
+if dbus-send --session --print-reply --reply-timeout=1200 --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.NameHasOwner string:org.onboard.Onboard | grep -q 'boolean true'; then
+ dbus-send --session --print-reply --reply-timeout=1400 --dest=org.onboard.Onboard /org/onboard/Onboard/Keyboard org.onboard.Onboard.Keyboard.ToggleVisible >/dev/null 2>&1
+ exit 0
+fi
+# Use the system launcher with its normal key behavior.
+exec /usr/bin/onboard 8>&-

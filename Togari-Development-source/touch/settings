@@ -1,0 +1,60 @@
+#!/bin/sh
+set -eu
+dir="$HOME/.config/togari-touch"
+mkdir -p "$dir"
+setx(){ xfconf-query -c "$1" -p "$2" -s "$3"; }
+if test "${1:-}" = restore; then
+  test -f "$dir/previous"
+  while IFS="|" read -r c p v; do
+   if test "$c" = g; then gsettings set org.onboard.window."$p" dock-height "$v"
+   else setx "$c" "$p" "$v"; fi
+  done < "$dir/previous"
+  if test -f "$dir/single-click-added"; then
+   xfconf-query -c thunar -p /misc-single-click -r || :
+   unlink "$dir/single-click-added"
+  fi
+  if test "$(readlink "$HOME/.config/gtk-3.0/gtk.css" || :)" = "$HOME/.local/lib/togari-touch/gtk.css";then
+   unlink "$HOME/.config/gtk-3.0/gtk.css"
+  fi
+  if test -f "$XDG_RUNTIME_DIR/togari-angle" && test -e "$XDG_RUNTIME_DIR/touch-lock";then
+   unlink "$XDG_RUNTIME_DIR/togari-angle"
+   unlink "$XDG_RUNTIME_DIR/touch-lock"
+  fi
+  if test -e "$dir/started"; then unlink "$dir/started"; fi
+  exit 0
+fi
+cat >"$dir/values" <<'END'
+xsettings|/Xft/DPI|231
+xsettings|/Net/DoubleClickDistance|24
+xsettings|/Net/DoubleClickTime|470
+xsettings|/Net/DndDragThreshold|22
+xfwm4|/general/theme|Default-xhdpi
+xfwm4|/general/button_spacing|12
+xfce4-panel|/panels/panel-1/size|98
+xfce4-panel|/panels/panel-1/icon-size|56
+xfce4-panel|/plugins/plugin-7/digital-time-format|%H:%M
+thunar|/last-icon-view-zoom-level|THUNAR_ZOOM_LEVEL_150_PERCENT
+g|landscape|458
+g|portrait|625
+END
+if test ! -e "$dir/previous"; then
+ while IFS="|" read -r c p v;do
+  if test "$c" = g; then old=$(gsettings get org.onboard.window."$p" dock-height)
+  else old=$(xfconf-query -c "$c" -p "$p"); fi
+  printf '%s|%s|%s\n' "$c" "$p" "$old"
+ done < "$dir/values" > "$dir/previous.tmp"
+ mv "$dir/previous.tmp" "$dir/previous"
+fi
+while IFS="|" read -r c p v;do
+ if test "$c" = g; then gsettings set org.onboard.window."$p" dock-height "$v"
+ else setx "$c" "$p" "$v"; fi
+done < "$dir/values"
+if ! xfconf-query -c thunar -p /misc-single-click >/dev/null 2>&1; then
+ xfconf-query -c thunar -p /misc-single-click -n -t bool -s true
+ touch "$dir/single-click-added"
+fi
+mkdir -p "$HOME/.config/gtk-3.0"
+if test ! -e "$HOME/.config/gtk-3.0/gtk.css" && test ! -L "$HOME/.config/gtk-3.0/gtk.css";then
+ ln -s "$HOME/.local/lib/togari-touch/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
+fi
+touch "$dir/started"

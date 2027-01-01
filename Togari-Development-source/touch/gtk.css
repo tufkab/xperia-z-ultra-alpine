@@ -1,0 +1,7 @@
+/* Togari Touch. Scale GTK 3 pointer targets while retaining the current theme. */
+scrollbar.vertical slider { min-width: 24px; min-height: 55px; }
+scrollbar.horizontal slider { min-height: 24px; min-width: 55px; }
+menuitem { min-height: 48px; padding-top: 4px; padding-bottom: 4px; }
+menubar > menuitem { min-height: 46px; padding-left: 12px; padding-right: 12px; }
+toolbar button, headerbar button { min-width: 44px; min-height: 44px; }
+check, radio { min-width: 26px; min-height: 26px; }

@@ -1,0 +1,62 @@
+set -eu
+python3 -IBu - <<'PY'
+import gi,time,subprocess as sp,os,ctypes as c
+gi.require_version('Gtk','3.0')
+gi.require_version('Gdk','3.0')
+from gi.repository import Gtk,Gdk,Gio,GLib
+p=Gio.DBusProxy.new_for_bus_sync(Gio.BusType.SESSION,Gio.DBusProxyFlags.DO_NOT_AUTO_START,None,'org.onboard.Onboard','/org/onboard/Onboard/Keyboard','org.onboard.Onboard.Keyboard',None)
+assert p.get_name_owner()
+def show(k):
+ p.call_sync(k,None,Gio.DBusCallFlags.NONE,2000,None)
+def wait(secs):
+ end=time.monotonic()+secs
+ while time.monotonic()<end:
+  while Gtk.events_pending():Gtk.main_iteration_do(False)
+  time.sleep(.003)
+def cmd(*args):
+ return sp.check_output(['xdotool',*args],text=True,timeout=3).strip()
+def geom():
+ s=sp.check_output(['xwininfo','-name','Onboard'],text=True)
+ assert 'Map State: IsViewable' in s
+ return [int(next(x for x in s.splitlines() if title in x).split(':')[-1]) for title in ['Absolute upper-left X','Absolute upper-left Y','Width:','Height:']]
+win=Gtk.Window(title="Togari Space Test")
+win.set_default_size(825,285)
+win.set_position(Gtk.WindowPosition.CENTER)
+row=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=24);row.set_border_width(24)
+row.pack_start(Gtk.Label(label="Testing Space   ·   Please wait"),True,True,0)
+field=Gtk.Entry();field.set_visibility(False);field.set_input_purpose(Gtk.InputPurpose.PASSWORD)
+row.pack_start(field,True,True,0)
+win.add(row)
+win.show_all();field.grab_focus();win.present()
+before=p.get_cached_property('Visible').unpack()
+lib=c.CDLL('libX11.so.6');lib.XOpenDisplay.restype=c.c_void_p
+d=c.c_void_p(lib.XOpenDisplay(None))
+def down():
+ k=lib.XKeysymToKeycode(d,32);m=c.create_string_buffer(32);lib.XQueryKeymap(d,m)
+ return bool(m.raw[k//8]&1<<(k%8))
+try:
+ wait(.6)
+ show('Show')
+ wait(1.2)
+ left,top,w,h=geom()
+ print('Keyboard',left,top,w,h,'focus',win.is_active())
+ assert w in (1080,1920) and w==Gdk.get_default_root_window().get_width()
+ x=left+int(w*.39)
+ bottom=top+h
+ for tag,offset in [('center',int(h*.083)),('low',22),('edge',9),('again',int(h*.083))]:
+  assert win.is_active() and field.is_focus() and geom()==[left,top,w,h]
+  field.set_text('')
+  for _ in range(4):
+   assert win.is_active()
+   cmd('mousemove',str(x),str(bottom-offset),'mousedown','1','sleep','0.075','mouseup','1')
+   wait(.17)
+  wait(.28)
+  txt=field.get_text()
+  print(tag,'taps 4 spaces',txt.count(' '),'non-space count',len(txt.replace(' ','')),'still pressed',down())
+  if txt.strip(' ') or down():break
+finally:
+ if not before:show('Hide')
+ field.set_text('')
+ win.destroy()
+ wait(.3)
+PY

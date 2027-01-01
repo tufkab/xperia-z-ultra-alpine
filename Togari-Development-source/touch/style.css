@@ -1,0 +1,23 @@
+.tg, .tg label, .tg button, .tg entry { font-family: 'DejaVu Sans'; font-size: 30px; color:#f3f7fd; text-shadow:none; box-shadow:none; }
+.tg {background:#101d2c;}
+.tg.bar {background:#0d1927; border-bottom:2px solid #284257;}
+.tg button {background:#203348; border:0; border-radius:23px; padding:0 15px; min-width:50px;min-height:70px; outline: none;}
+.tg button.flat {background:transparent;}
+.tg button:active, .tg button.flat:active {background:#385771;}
+.tg button.primary {background:#ee6136;}
+.tg button.primary:active {background:#c24826;}
+.tg button.selected {background:#174b4e;}
+.tg button.selected label {color:#87f1d7;}
+.tg button.danger {background:#802f38;}
+.tg label.heading {font-size:44px; font-weight: bold;}
+.tg label.title {font-weight:bold; font-size:32px;}
+.tg label.small {font-size:25px; color:#adc2d5;}
+.tg label.accent {font-size:25px; color:#80e5cf; font-weight:bold;}
+.tg label.tile {font-size:27px;}
+.tg button.tile {padding:12px 5px;min-height:128px;}
+.tg .group {background:#182b3f;border-radius:26px;padding:15px;}
+.tg entry {background:#192d41; padding:0 24px; border:2px solid #35506a; border-radius:22px; min-height:74px;}
+.tg entry:focus {border-color:#70d7c4;}
+.tg progressbar trough {background:#354961;min-height:14px;border-radius:12px;}
+.tg progressbar progress {background:#77deca;min-height:14px;border-radius:12px;}
+.tg button:disabled {opacity:.45;}

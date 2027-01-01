@@ -29,6 +29,7 @@ The reports cover different builds of one handset. A result on an earlier build 
 - [Venus playback results](venus-trial.md) separates the two video tests. [Owner prerequisites](owner-prerequisites.md) lists what a person still needs to rebuild the system.
 - [Firefox and PRIME](prime-video.md) distinguishes the local player, classic profile and accelerated browser. [Krait scaling](krait-scaling.md) covers the hardware limits and earlier failures.
 - [Togari Touch](touch-ui.md) describes the gestures, keyboard changes and session checks.
+- [Touch and video development tools](Togari-Development-source/README.md) include experimental source and tests. The keyboard fallback is untested.
 - [Recovery](recovery.md) explains the rescue options and why Android rollback remains unverified.
 - [Source inventory and licensing](artifacts.md) lists the archives, checksums, provenance and exclusions.
 - [Later source candidates](upload-candidate/SOURCE-MAP.md) and [camera candidates](camera-upload-candidate/MANIFEST.md) are unverified and do not provide a complete rebuild.
