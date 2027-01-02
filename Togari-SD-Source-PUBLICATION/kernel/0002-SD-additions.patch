@@ -1,5 +1,64 @@
+Project Togari | Linux patch 0002 (part 2 of 2) | Current sensing and removable SD
+Base msm8974-mainline/linux v6.13.2-msm8974
+Revision c511d0e4f5fdfade0a310474dbea25af43aaa87b
+Use both patches from the same trusted handoff revision. Verify the
+handoff against its authenticated MANIFEST.sha256 and check all entries
+of locks/kernel.sha256 relative to kernel/ before applying either patch.
+Stop on a mismatch. Apply 0001-6.13.2.patch before 0002-SD-additions.patch.
+
+Using 0001 from this revision with 0002 from d2374ff or a version
+with notices only in its preamble can succeed while omitting the
+0002 notices in both the ADC driver and board DTS. The opposite mix
+can fail after changing files. After any failure or suspected mix,
+stop, verify the pair and restart with 0001 on a fresh extraction
+of the pinned archive.
+
+These Project Togari changes appear in local patches with modification
+dates of 2026-12-25 UTC. Exact edit dates and authors are unverified.
+The project name identifies the patch set. Credits below are upstream.
+Packaging on 2026-12-26 kept the original SD diff unchanged.
+The 2026-12-27 handoff added host verification and owner-input handling.
+On 2027-01-01 this patch gained a preamble and dated change comments.
+The comments survive patch application. The preamble stays outside
+the source tree. Later wording changes to this preamble preserved
+the patch body byte for byte.
+
+The covered Linux changes follow the kernel terms (GNU GPL version 2
+only). NO WARRANTY to the extent permitted by law. Keep the original
+notices. When sharing this handoff, include the full license, syscall
+exception and accompanying notices from these paths beside the patch.
+
+    NOTICES.md
+    COPYING
+    LICENSES/preferred/GPL-2.0
+    LICENSES/exceptions/Linux-syscall-note
+
+Changes and original source notices
+
+drivers/iio/adc/qcom-spmi-iadc.c
+Used signed sense arithmetic and 64-bit division for scaled current.
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright (c) 2012-2014, The Linux Foundation. All rights reserved.
+ */
+Module author — Ivan T. Ivanov. Module license — GPL v2.
+
+arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
+Limited removable SD to one data line and 20 MHz, disabled 1.8 V
+and masked capabilities.
+// SPDX-License-Identifier: GPL-2.0
+
 --- a/drivers/iio/adc/qcom-spmi-iadc.c
 +++ b/drivers/iio/adc/qcom-spmi-iadc.c
+@@ -2,7 +2,7 @@
+ /*
+  * Copyright (c) 2012-2014, The Linux Foundation. All rights reserved.
+  */
+-
++/* Project Togari 0002 changed signed current scaling. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01. */
+ #include <linux/bitops.h>
+ #include <linux/completion.h>
+ #include <linux/delay.h>
 @@ -312,7 +312,8 @@
  {
  	struct iadc_chip *iadc = iio_priv(indio_dev);
@@ -21,7 +80,11 @@
  			iadc->offset[chan->channel], iadc->gain,
 --- a/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
 +++ b/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
-@@ -16,3 +16,11 @@
+@@ -2,2 +2,3 @@
+ // Project Togari 0001 included touch and display fragments. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01.
++// Project Togari 0002 restricted removable SD operation. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01.
+ #include "qcom-msm8974-sony-xperia-rhine.dtsi"
+@@ -17,3 +18,11 @@
  };
  #include "togari-touch.dtsi"
  #include "togari-display.dtsi"

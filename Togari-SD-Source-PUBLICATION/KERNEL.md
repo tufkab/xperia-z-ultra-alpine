@@ -12,7 +12,23 @@ All paths below refer to this source root or an external private cache. Keep gen
 
 ## Host-side preparation
 
-Run from this source directory with new output paths outside it. The panel and prepare commands require a trusted local owner input. The dtb step needs only the locked archive and supplied source changes.
+**Use both patches from the same trusted revision.** Authenticate `MANIFEST.sha256` independently, verify the handoff against it and check all four entries of `locks/kernel.sha256` relative to `kernel/`. Stop on any mismatch. File names and a successful exit status cannot establish that the pair matches.
+
+The following failures were observed when mixing this revision with the patches at `d2374ff` or with versions that add notices only to the preambles.
+
+- Applying 0001 from this revision with an older 0002 can succeed while omitting the 0002 notices in both the ADC driver and board DTS.
+- Using an older 0001 with 0002 from this revision can fail after changing the ADC driver and removable SD settings. Applying 0002 alone can also leave a partially modified tree.
+
+**Apply 0001 before 0002.** After any failure or suspected mix, stop. Verify the pair again and restart with 0001 on a fresh extraction of the pinned archive. Use a new output directory for `kernel/build.py`.
+
+Run from this source directory with new output paths outside it. The following read-only digest checks assume you have already authenticated the manifest. Stop if either check fails.
+
+```sh
+shasum -a 256 -c MANIFEST.sha256 &&
+  (cd kernel && shasum -a 256 -c ../locks/kernel.sha256)
+```
+
+The panel and prepare commands require a trusted local owner input. The dtb step needs only the locked archive and supplied source changes.
 
 ```sh
 export TOGARI_DEPS=/absolute/path/to/private-cache

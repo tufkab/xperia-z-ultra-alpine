@@ -12,16 +12,21 @@ This subset targets the Sony Xperia Z Ultra C6806, MSM8974, default Novatek pane
 
 | Stage | Available evidence |
 |---|---|
-| Packaging on the review Mac | A clean working copy of the preceding source selection passed the `all` profile with both original indexes, 190 APKs and an existing SHA-256-pinned zImage. It regenerated the DTB, built the ARM clients and Mac app, and checked both SD layouts and simulated Remote input. |
-| This revision | Only notices, documentation and the manifest changed. The preceding manifest had SHA-256 `c65643545c7672003fc6a8080014d36befcaee2f5c4f68ceef3aa55399c37bf0`. No full build was repeated for this revision. |
-| Kernel from source | The private panel preparation and DTB checks passed separately. Recreating the exact zImage on Linux remains unverified. The historical host inventory is incomplete as a provisioning recipe. |
+| Historical packaging on macOS | A clean working copy of the earlier source selection passed the `all` profile with both original indexes, 190 APKs and an existing SHA-256-pinned zImage. It regenerated the DTB, built the ARM clients and Mac app, and checked both SD layouts and simulated Remote input. |
+| Earlier notice revision | The SD handoff README in `d2374ff` records changes only to notices, documentation and the manifest. It cites the earlier source selection’s manifest SHA-256 `c65643545c7672003fc6a8080014d36befcaee2f5c4f68ceef3aa55399c37bf0`. No full build was repeated for that notice revision. |
+| Comparison baseline | All 57 files in the original `Togari-SD-Source-PUBLICATION` snapshot match the corresponding files in the cached tree for `tufkab/xperia-z-ultra-alpine` commit `d2374ffe037a9361006da57e88f174612a1bade0`. The publication manifest has SHA-256 `4fc5d04e108546818620173994e21528fb452658d81a5307d7b9e4c58156a2f5`. The offline review did not check the live branch or authenticate the signing key. |
+| In-source notices, 2027-01-01 | Both patches now include preambles. Applying them adds 11 dated comments across ten source files. The update also revises documentation, the two patch pins and the manifest. The kernel code, configuration and expected output hashes are unchanged. |
+| DTB evidence | An earlier build record reports a DTB rebuild with these in-source notices. The cached DTB matches its pin. The subsequent wording and patch-pairing updates preserve the applied source files byte for byte. No new DTB, zImage, SD image or handset result accompanies those updates. |
+| Historical kernel checks | The earlier handoff reported separate private panel preparation and DTB checks. Recreating the exact zImage on Linux remains unverified. The historical host inventory is incomplete as a provisioning recipe. |
 | Hardware | No ARM package installation, first boot, persistence, recovery or second-device test of these pairs has occurred. Earlier results on a different deployment do not validate these artifacts. |
 
 Both SD modes require an unlocked compatible C6806 and a host to send the matching boot file with **`fastboot boot` on every startup**. The RAM pair is temporary. The persistent pair is intended to keep changes on SD after provisioning. Neither is a standalone installer.
 
+**Keep the patch pair together.** Before applying either patch, verify `MANIFEST.sha256` and `locks/kernel.sha256` from the same trusted revision. Combining 0001 from this revision with 0002 from `d2374ff` or a version that adds notices only to the preamble can succeed while omitting both 0002 source notices. Follow the [patch order and recovery instructions](KERNEL.md#host-side-preparation).
+
 ## Start here
 
-1. Review [rights and source provenance](PROVENANCE.md) and [exact external requirements](INPUTS.md). For `sd` or `all`, prepare the external dependency directory on trusted media. Running the build never fetches packages. Use a new disposable working copy of this entire source directory and an absolute cache path. Do not build inside a review original.
+1. Review [rights and source provenance](PROVENANCE.md) and [exact external requirements](INPUTS.md). For `sd` or `all`, prepare the external dependency directory on trusted media. Running the build never fetches packages. Use a new disposable working copy of this entire source directory and an absolute cache path. Keep the original source snapshot untouched.
 2. Authenticate the manifest independently. In the working copy run the following checks. The plan prints candidate locations only. This recipe does not acquire anything.
 
 ```sh

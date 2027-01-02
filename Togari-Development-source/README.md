@@ -6,7 +6,11 @@ Disclaimer: The entire project was vibe-coded.
 
 ## Touch helpers
 
-The [earlier touch interface](../touch-ui.md) used a full shell. This collection includes its edge detection, sound controls, desktop settings, styles and keyboard toggle. The launcher, icon artwork, autostart entries and sound menu are absent. The [six helper checksums](touch/files.sha256) are relative to the touch directory. They exclude the four historical test files.
+The [earlier touch interface](../touch-ui.md) describes a different installation. This **untested source revision** includes the [X11 shell](touch/shell.py), launcher, shortcut and mixer helpers. The shell looks up installed theme and application icons and falls back to short labels. It omits the earlier drawings and custom icon colors. The [ten file checksums](touch/files.sha256) are relative to the touch directory and exclude four historical tests.
+
+**Do not run these files on a live desktop.** The helpers assume a per-user layout under `~/.local/lib/togari-touch`. `activate` writes application, mixer and autostart entries. Its desktop commands assume paths without spaces or special characters. `togari-touch` can apply settings before the shell starts. Switching back to Classic desktop can leave shortcuts behind. The shell can replay input, close windows and request restart or shutdown through a separate power helper.
+
+The shell expects Python 3, PyGObject, GTK 3, GdkPixbuf, Wnck, X11 with XTest, Xfce, a session bus and PulseAudio tools. The shortcuts also depend on existing applications and device-specific rotation and power helpers. The historical tests do not verify this revision, login behavior, restoration or physical gestures.
 
 **The keyboard fallback is untested.** The [toggle](touch/keyboard-toggle) requests a visibility change over D-Bus when Onboard already owns its bus name. Otherwise it starts the system launcher directly. The former Python wrapper and its slow-Space adjustment are absent. The four-tap test requires an already running keyboard and cannot establish cold-start behavior.
 

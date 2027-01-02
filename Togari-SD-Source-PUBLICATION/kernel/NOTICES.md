@@ -1,6 +1,6 @@
 # Linux patch notices and dated changes
 
-Keep this file with [0001-6.13.2.patch](0001-6.13.2.patch) and [0002-SD-additions.patch](0002-SD-additions.patch). The editable patches retain all original hunks, identifiers and module declarations from the reviewed project snapshot. Base-file headers outside the hunks are reproduced below. Preserve them in the applied sources.
+Keep this file with [0001-6.13.2.patch](0001-6.13.2.patch) and [0002-SD-additions.patch](0002-SD-additions.patch). The patches preserve the original code, identifiers, copyright notices and module declarations. They add comment lines or use existing blank lines for change notices. The upstream headers are reproduced below. Preserve them in the applied sources.
 
 ## Scope and terms
 
@@ -10,9 +10,11 @@ Keep the GPL-covered modifications under the applicable kernel terms. The kernel
 
 ## Project Togari changes
 
-Dates below are UTC dates evidenced by the local patch artifacts. They describe the changes present by those dates. They do not establish individual authorship or exact edit times. Each path is relative to the upstream kernel root. Apply 0001 before 0002.
+Dates below are UTC dates evidenced by the local patch artifacts. They describe the changes present by those dates. They do not establish individual authorship or exact edit times. Each path is relative to the upstream kernel root.
 
-| Date | Patch | File | Change |
+**Use one verified revision. Apply 0001 before 0002.** Check the handoff against its independently authenticated [manifest](../MANIFEST.sha256) and verify the [kernel lock](../locks/kernel.sha256) before applying either patch. Combining 0001 from this revision with 0002 from `d2374ff` or a version that adds notices only to the preamble can succeed while omitting the 0002 notices in both the ADC driver and board DTS. The opposite mix can fail after changing source files. If either patch fails or the pair is uncertain, stop, verify the pair and start again with 0001 on a fresh extraction of the pinned archive.
+
+| Patch evidence (UTC) | Patch | File | Change |
 |---|---|---|---|
 | 2026-12-25 | 0001 | `arch/arm/boot/dts/qcom/togari-touch.dtsi` | Configured touch power control, the I²C bus and the Maxim touchscreen. |
 | 2026-12-25 | 0001 | `arch/arm/boot/dts/qcom/togari-display.dtsi` | Added panel reset, display supplies, backlight and DSI panel connection. |
@@ -26,7 +28,11 @@ Dates below are UTC dates evidenced by the local patch artifacts. They describe 
 | 2026-12-25 | 0002 | `drivers/iio/adc/qcom-spmi-iadc.c` | Changed sense readings to signed arithmetic and corrected the scaled current calculation with 64-bit division. |
 | 2026-12-25 | 0002 | `arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts` | Restricted removable SD to one data line and 20 MHz, disabled 1.8 V and masked capabilities. |
 
-On 2026-12-26 the source packaging retained all nine listed sections of the 25 December display and touch patch, omitting the generated command-header section. The SD patch was unchanged. The packaged patches and config match `Togari-source/kernel/` in local snapshot `2b092f0`. The 2026-12-27 source handoff added host verification and owner-input handling. This notice revision changes no kernel code, patch, configuration or build pin.
+On 2026-12-26 the source packaging retained all nine listed sections of the 25 December display and touch patch, omitting the generated command-header section. The SD patch was unchanged. Those packaged patches and config matched `Togari-source/kernel/` in local snapshot `2b092f0`. The 2026-12-27 source handoff added host verification and owner-input handling. The earlier notice revision described in the handoff at `d2374ff` changed no kernel code, patch, configuration or build pin.
+
+On 2027-01-01 both patches gained preambles and the ten affected files gained 11 dated comments. Later wording changes to the preambles and instructions left the applied files unchanged. The board DTS carries a separate notice for each patch. Each original patch date is the recorded modification date of the original local display/touch or SD patch. The table uses those dates. Individual edit dates, authors and rights holders for the changes remain unverified. Project Togari identifies the patch set. Existing credits identify the underlying sources.
+
+Keep both patches with this record, COPYING, the full GPLv2 text and the syscall note linked above. The source comments survive application. The patch preambles and this record stay outside the applied tree.
 
 ## Original notices
 

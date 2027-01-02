@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+if test -f "$HOME/.config/togari-touch/started"; then
+ export XDG_CURRENT_DESKTOP=XFCE
+ exec /usr/bin/python3 -IB "$HOME/.local/lib/togari-touch/shell.py" --sound
+fi
+exec /usr/bin/pavucontrol "$@"

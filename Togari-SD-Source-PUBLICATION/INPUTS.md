@@ -4,7 +4,7 @@ Use a private directory outside the checkout. Set TOGARI_DEPS to its absolute pa
 
 ## Host
 
-The historical packaging environment was Apple Silicon with Python 3.9.6, LibreSSL 3.3.6, Xcode command-line tools and Swift using Swift 5 language mode. The local review Mac reports macOS 27.2.1, Apple Clang 21.0.0 and Swift 6.4.4. Use a trusted compatible SDK with AppKit and CoreGraphics, Clang, bison, flex, patch, tar, gzip, make, sh, cmp, shasum, openssl, swift, swiftc, codesign, plutil and ditto. Use Python with lzma, zlib and standard modules, including /usr/bin/python3 on the Remote Mac. Exact SDK portability remains unproven.
+The historical packaging environment was Apple Silicon with Python 3.9.6, LibreSSL 3.3.6, Xcode command-line tools and Swift using Swift 5 language mode. The review Mac reported macOS 27.2.1, Apple Clang 21.0.0 and Swift 6.4.4. Use a trusted compatible SDK with AppKit and CoreGraphics, Clang, bison, flex, patch, tar, gzip, make, sh, cmp, shasum, openssl, swift, swiftc, codesign, plutil and ditto. Use Python with lzma, zlib and standard modules, including /usr/bin/python3 on the Remote Mac. Exact SDK portability remains unproven.
 
 The **mac** profile needs the development tools and Python, including Clang for the local receiver mock. It skips the external SD inputs. The following cache contract applies to **sd** and **all**.
 

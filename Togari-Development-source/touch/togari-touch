@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+d="$HOME/.local/lib/togari-touch"
+export XDG_CURRENT_DESKTOP=XFCE
+r="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+export XDG_RUNTIME_DIR="$r"
+if test "${1:-}" = --auto; then
+ test -f "$HOME/.config/togari-touch/started" || exit 0
+ for i in $(seq 1 30);do
+  if pidof xfce4-panel >/dev/null && pidof xfdesktop >/dev/null; then break;fi
+  sleep 1
+ done
+ sleep 1
+ set --
+else
+ test -f "$HOME/.config/togari-touch/started" || sh "$d/settings"
+ set -- --apps
+fi
+exec /usr/bin/python3 -IBu "$d/shell.py" "$@" >>"$r/touch.log" 2>&1

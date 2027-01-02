@@ -1,9 +1,108 @@
+Project Togari | Linux patch 0001 (part 1 of 2) | Display and touch
+Base msm8974-mainline/linux v6.13.2-msm8974
+Revision c511d0e4f5fdfade0a310474dbea25af43aaa87b
+Use both patches from the same trusted handoff revision. Verify the
+handoff against its authenticated MANIFEST.sha256 and check all entries
+of locks/kernel.sha256 relative to kernel/ before applying either patch.
+Stop on a mismatch. Apply 0001-6.13.2.patch before 0002-SD-additions.patch.
+
+Using 0001 from this revision with 0002 from d2374ff or a version
+with notices only in its preamble can succeed while omitting the
+0002 notices in both the ADC driver and board DTS. The opposite mix
+can fail after changing files. After any failure or suspected mix,
+stop, verify the pair and restart with 0001 on a fresh extraction
+of the pinned archive.
+
+These Project Togari changes appear in local patches with modification
+dates of 2026-12-25 UTC. Exact edit dates and authors are unverified.
+The project name identifies the patch set. Credits below are upstream.
+Packaging on 2026-12-26 omitted the generated command header.
+The 2026-12-27 handoff added host verification and owner-input handling.
+On 2027-01-01 this patch gained a preamble and dated change comments.
+The comments survive patch application. The preamble stays outside
+the source tree. Later wording changes to this preamble preserved
+the patch body byte for byte.
+
+The covered Linux changes follow the kernel terms (GNU GPL version 2
+only). NO WARRANTY to the extent permitted by law. Keep the original
+notices. When sharing this handoff, include the full license, syscall
+exception and accompanying notices from these paths beside the patch.
+
+    NOTICES.md
+    COPYING
+    LICENSES/preferred/GPL-2.0
+    LICENSES/exceptions/Linux-syscall-note
+
+Changes and original source notices
+
+arch/arm/boot/dts/qcom/togari-touch.dtsi
+Created the touch power, I2C and Maxim touchscreen definitions.
+
+arch/arm/boot/dts/qcom/togari-display.dtsi
+Added display supply, reset, backlight and DSI panel definitions.
+
+arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
+Included the touch and display fragments.
+// SPDX-License-Identifier: GPL-2.0
+
+drivers/input/touchscreen/max1187x.c
+Fixed GPIO lookup and error handling, allowed resident firmware,
+guarded updates and made the async initializer static.
+/* drivers/input/touchscreen/max1187x.c
+ *
+ * Copyright (c)2013 Maxim Integrated Products, Inc.
+ * Copyright (C) 2013-2014 Sony Mobile Communications AB.
+ *
+ * Driver Version: 3.3.2.2
+ * Release Date: October 29, 2013
+ *
+ * This software is licensed under the terms of the GNU General Public
+ * License version 2, as published by the Free Software Foundation, and
+ * may be copied, distributed, and modified under those terms.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+Module author — Maxim Integrated Products, Inc. Module license — GPL v2.
+
+drivers/gpu/drm/panel/panel-sony-togari.c
+Added the panel driver, startup selection, mode and power sequencing.
+The required private command header is excluded.
+
+drivers/gpu/drm/panel/Makefile
+Added the panel build entry.
+# SPDX-License-Identifier: GPL-2.0
+
+drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
+Added selectable timing and lane drive settings.
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+ */
+
+drivers/gpu/drm/msm/dsi/dsi_host.c
+Added an option to force continuous high-speed clock operation.
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+ */
+
+drivers/video/backlight/qcom-wled.c
+Fixed WLED3 brightness register spacing.
+// SPDX-License-Identifier: GPL-2.0-only
+/* Copyright (c) 2015, Sony Mobile Communications, AB.
+ */
+Module license — GPL v2.
+
 diff --git a/arch/arm/boot/dts/qcom/togari-touch.dtsi b/arch/arm/boot/dts/qcom/togari-touch.dtsi
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm/boot/dts/qcom/togari-touch.dtsi
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,51 @@
 +// SPDX-License-Identifier: GPL-2.0
++// Project Togari 0001 added touch definitions. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01.
 +&tlmm {
 +	togari_gate: touch-power-state {
 +		pins = "gpio85";
@@ -57,8 +156,9 @@ diff --git a/arch/arm/boot/dts/qcom/togari-display.dtsi b/arch/arm/boot/dts/qcom
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm/boot/dts/qcom/togari-display.dtsi
-@@ -0,0 +1,61 @@
+@@ -0,0 +1,62 @@
 +// SPDX-License-Identifier: GPL-2.0
++// Project Togari 0001 added display definitions. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01.
 +&pm8941_gpios {
 +	togari_reset: lcd-reset-state {
 +		pins = "gpio19";
@@ -122,7 +222,11 @@ new file mode 100644
 diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts b/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
 --- a/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
 +++ b/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts
-@@ -14,3 +14,5 @@
+@@ -1,2 +1,3 @@
+ // SPDX-License-Identifier: GPL-2.0
++// Project Togari 0001 included touch and display fragments. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01.
+ #include "qcom-msm8974-sony-xperia-rhine.dtsi"
+@@ -14,3 +15,5 @@
  	regulator-min-microvolt = <2600000>;
  	regulator-max-microvolt = <2600000>;
  };
@@ -131,6 +235,15 @@ diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974-sony-xperia-rhine-togari.dts b/
 diff --git a/drivers/input/touchscreen/max1187x.c b/drivers/input/touchscreen/max1187x.c
 --- a/drivers/input/touchscreen/max1187x.c
 +++ b/drivers/input/touchscreen/max1187x.c
+@@ -15,7 +15,7 @@
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  */
+-
++/* Project Togari 0001 changed GPIO, firmware and init handling. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01. */
+ #include <asm/byteorder.h>
+ #include <linux/async.h>
+ #include <linux/crc16.h>
 @@ -1037,6 +1037,8 @@
  	struct data *ts = i2c_get_clientdata(client);
  	int ret;
@@ -223,7 +336,7 @@ new file mode 100644
 +#include <drm/drm_mipi_dsi.h>
 +#include <drm/drm_modes.h>
 +#include <drm/drm_panel.h>
-+
++/* Project Togari 0001 added the panel driver. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01. */
 +/* Select a startup sequence before a complete DRM blank and unblank. */
 +static unsigned int togari_sequence;
 +module_param(togari_sequence, uint, 0600);
@@ -433,7 +546,13 @@ new file mode 100644
 diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
 --- a/drivers/gpu/drm/panel/Makefile
 +++ b/drivers/gpu/drm/panel/Makefile
-@@ -108,3 +108,4 @@
+@@ -1,4 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0
++# Project Togari 0001 added the panel build entry. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01.
+ obj-$(CONFIG_DRM_PANEL_ABT_Y030XX067A) += panel-abt-y030xx067a.o
+ obj-$(CONFIG_DRM_PANEL_ARM_VERSATILE) += panel-arm-versatile.o
+ obj-$(CONFIG_DRM_PANEL_ASUS_Z00T_TM5P5_NT35596) += panel-asus-z00t-tm5p5-n35596.o
+@@ -108,3 +109,4 @@
  obj-$(CONFIG_DRM_PANEL_WIDECHIPS_WS2401) += panel-widechips-ws2401.o
  obj-$(CONFIG_DRM_PANEL_XINPENG_XPP055C272) += panel-xinpeng-xpp055c272.o
  obj-y += msm8974-generated/
@@ -441,9 +560,12 @@ diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
 diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
 --- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
 +++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
-@@ -4,6 +4,8 @@
+@@ -2,8 +2,10 @@
+ /*
+  * Copyright (c) 2015, The Linux Foundation. All rights reserved.
   */
- 
+-
++/* Project Togari 0001 changed PHY timing and lane drive. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01. */
  #include <linux/clk.h>
 +#include <linux/of.h>
 +#include <linux/moduleparam.h>
@@ -529,6 +651,15 @@ diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c b/drivers/gpu/drm/msm/ds
 diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
 --- a/drivers/gpu/drm/msm/dsi/dsi_host.c
 +++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -2,7 +2,7 @@
+ /*
+  * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+  */
+-
++/* Project Togari 0001 added a DSI clock option. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01. */
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/dma-mapping.h>
 @@ -725,6 +725,9 @@
  		 msm_host->cfg_hnd->minor >= MSM_DSI_6G_VER_MINOR_V2_5_0);
  }
@@ -552,6 +683,15 @@ diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_ho
 diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backlight/qcom-wled.c
 --- a/drivers/video/backlight/qcom-wled.c
 +++ b/drivers/video/backlight/qcom-wled.c
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /* Copyright (c) 2015, Sony Mobile Communications, AB.
+  */
+-
++/* Project Togari 0001 changed WLED3 register spacing. Original patch dated 2026-12-25 UTC. Edit date unknown. Notice added 2027-01-01. */
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
+ #include <linux/ktime.h>
 @@ -59,7 +59,7 @@
  #define  WLED3_SINK_REG_CURR_SINK_SHFT			5
  

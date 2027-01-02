@@ -1,0 +1,42 @@
+set -eu
+cd "$HOME/.local/lib/togari-touch"
+mkdir -p "$HOME/.local/share/applications" "$HOME/.config/autostart"
+for f in "$HOME/.local/share/applications/togari-touch.desktop" "$HOME/.config/autostart/togari-touch.desktop";do
+ test ! -L "$f"
+ if test -f "$f";then grep -Fq 'X-TogariTouch=true' "$f";fi
+ arg=''
+ case "$f" in */autostart/*) arg=' --auto';; esac
+ cat > "$f.tmp" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Togari Touch
+Comment=Show the touch launcher and edge controls
+Icon=org.xfce.panel.applicationsmenu
+Exec=$PWD/togari-touch$arg
+Categories=Utility;
+OnlyShowIn=XFCE;
+X-TogariTouch=true
+Terminal=false
+StartupNotify=false
+EOF
+ mv "$f.tmp" "$f"
+done
+sync
+# Intercept only the current user's mixer shortcut in touch mode.
+f="$HOME/.local/share/applications/org.pulseaudio.pavucontrol.desktop"
+if test ! -L "$f" && { test ! -e "$f" || grep -q '^X-TogariTouch=true$' "$f"; }; then
+ cat >"$f.tmp" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Volume Control
+Comment=Adjust speaker output
+Icon=multimedia-volume-control
+Exec=/bin/sh $PWD/sound-menu
+Categories=AudioVideo;Audio;Mixer;GTK;Settings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;
+X-TogariTouch=true
+Terminal=false
+StartupNotify=false
+EOF
+ mv "$f.tmp" "$f"
+fi
+sync
